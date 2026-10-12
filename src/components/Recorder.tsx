@@ -9,6 +9,7 @@ import {
   formatDuration,
   getTakeBlob,
   pickMimeType,
+  probeDuration,
   putTakeBlob,
   statusAfterRecording,
   type TakeMeta,
@@ -32,6 +33,7 @@ export default function Recorder({ slot }: { slot: Slot }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
+  const importRef = useRef<HTMLInputElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const chunksRef = useRef<BlobPart[]>([]);
   const prompterRef = useRef<HTMLDivElement>(null);
@@ -251,7 +253,7 @@ export default function Recorder({ slot }: { slot: Slot }) {
     if (prompterRef.current) prompterRef.current.scrollTop = 0;
   };
 
-  // ---- takes: download / delete / trim ---------------------------------------
+  // ---- takes: download / delete / trim / import ------------------------------
   const download = async (take: TakeMeta) => {
     const blob = await getTakeBlob(take.id);
     if (!blob) return;
@@ -262,6 +264,31 @@ export default function Recorder({ slot }: { slot: Slot }) {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
     markTakeExported(slot.key, take.id);
+  };
+
+  /** Pull takes recorded elsewhere (an actor's machine) into this slot. */
+  const importTakeFiles = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []).filter((f) => f.type.startsWith("video/"));
+    e.target.value = "";
+    if (!files.length) return;
+    const added: TakeMeta[] = [];
+    for (const file of files) {
+      const id = crypto.randomUUID();
+      const durationSec = await probeDuration(file);
+      added.push({
+        id,
+        label: file.name.replace(/\.[^.]+$/, "").slice(0, 60) || "Imported take",
+        createdAt: new Date().toISOString(),
+        durationSec,
+        sizeBytes: file.size,
+        mime: file.type || "video/webm",
+        exportedAt: null,
+        trimmedFrom: null,
+      });
+      await putTakeBlob(id, file);
+    }
+    setTakes(slot.key, [...(useStore.getState().slots[slot.key]?.takes ?? []), ...added]);
+    setStatus(slot.key, statusAfterRecording(useStore.getState().slots[slot.key]?.status ?? "not_started"));
   };
 
   const remove = async (take: TakeMeta) => {
@@ -472,7 +499,7 @@ export default function Recorder({ slot }: { slot: Slot }) {
       </div>
 
       <h3 style={{ marginTop: 18 }}>🎞 Takes ({takes.length})</h3>
-      {takes.length === 0 && <p className="muted small">No takes yet — record one above.</p>}
+      {takes.length === 0 && <p className="muted small">No takes yet — record one above, or import takes recorded on another machine.</p>}
       <div className="take-list">
         {takes.map((take) => (
           <TakeCard
@@ -503,6 +530,24 @@ export default function Recorder({ slot }: { slot: Slot }) {
           />
         );
       })()}
+
+      <div className="take-actions" style={{ marginTop: 10 }}>
+        <button className="btn small" onClick={() => importRef.current?.click()}>
+          📥 Import take files
+        </button>
+        <span className="muted small">
+          Bring in takes recorded on another machine (e.g. by an actor) — they become normal takes
+          here: play, trim, export.
+        </span>
+        <input
+          ref={importRef}
+          type="file"
+          accept="video/*"
+          multiple
+          hidden
+          onChange={(e) => void importTakeFiles(e)}
+        />
+      </div>
 
       <p className="muted small" style={{ marginTop: 14 }}>
         Workflow: export the keeper → upload it to your video host → paste the URL into the app's

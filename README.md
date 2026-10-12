@@ -16,6 +16,26 @@ training videos used in the app's Courses section.
    into the app's Course Manager (or mark it done — the board detects "live"
    slots automatically).
 
+## Hand it to an actor (thumb drive)
+
+Copy this folder to a USB stick. On any machine with [Node.js](https://nodejs.org)
+(free, includes npm):
+
+```bash
+npm install
+npx vite --port 3032
+```
+
+Actor workflow:
+
+1. Open the tool, pick the lesson the director assigned.
+2. Record takes with the teleprompter; trim; **Export** each keeper.
+3. Copy the exported files back to the stick and hand it back.
+
+The director then uses **📥 Import take files** on the same lesson to pull those
+files in — imported takes behave exactly like locally recorded ones (play, trim,
+export). Every machine's takes stay on that machine until exported.
+
 ## Run
 
 ```bash
@@ -23,8 +43,7 @@ npm install
 ./start.sh        # http://localhost:3032
 ```
 
-Dev environment inside the instructor workspace: a "Developer seed" button
-loads the sibling repo's data directly.
+Windows: `npx vite --port 3032` instead of `./start.sh`.
 
 ## Environment variables
 

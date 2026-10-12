@@ -78,3 +78,22 @@ export function clampTrim(
 export function statusAfterRecording(current: SlotStatus): SlotStatus {
   return current === "not_started" ? "recorded" : current;
 }
+
+/** Read a video file's duration (0 when unreadable) — used when importing takes. */
+export function probeDuration(file: Blob): Promise<number> {
+  return new Promise((resolve) => {
+    const v = document.createElement("video");
+    v.preload = "metadata";
+    const url = URL.createObjectURL(file);
+    v.onloadedmetadata = () => {
+      const d = v.duration;
+      URL.revokeObjectURL(url);
+      resolve(Number.isFinite(d) ? d : 0);
+    };
+    v.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(0);
+    };
+    v.src = url;
+  });
+}
