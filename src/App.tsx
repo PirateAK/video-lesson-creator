@@ -9,14 +9,16 @@ export default function App() {
   const selectedKey = useStore((s) => s.selectedKey);
   const importRaw = useStore((s) => s.importRaw);
 
-  // Boot seed: only when the tool has never been seeded — existing progress is
-  // never touched. Runs after IndexedDB hydration.
+  // Boot seed: fills an empty tool, and auto-refreshes sources when a newer
+  // bundled seed ships (version-gated; the merge preserves all work).
+  // Runs after IndexedDB hydration.
   useEffect(() => {
     const run = async () => {
-      if (useStore.getState().seeded) return;
       const seed = await bootSeed();
-      if (seed && !useStore.getState().seeded) {
-        importRaw({ courses: seed.courses }, seed.drafts, seed.label);
+      if (!seed) return;
+      const fresh = useStore.getState();
+      if (!fresh.seeded || seed.seedVersion > fresh.seedVersion) {
+        importRaw({ courses: seed.courses }, seed.drafts, seed.label, seed.seedVersion);
       }
     };
     if (useStore.persist.hasHydrated()) void run();

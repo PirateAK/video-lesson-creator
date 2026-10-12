@@ -20,6 +20,7 @@ const idbStorage = {
 
 interface ToolState {
   seeded: boolean;
+  seedVersion: number; // bundled-seed version last merged (0 = none)
   snapshot: AppSnapshot | null;
   slots: Record<string, Slot>;
   selectedKey: string | null;
@@ -27,7 +28,7 @@ interface ToolState {
 
   /** Dev seed: snapshot from the sibling instructor repo (see devData.ts). */
   seed: (courses: RawSnapshot["courses"], drafts: Record<string, string>, label: string) => void;
-  importRaw: (raw: RawSnapshot, drafts: Record<string, string>, label: string) => void;
+  importRaw: (raw: RawSnapshot, drafts: Record<string, string>, label: string, seedVersion?: number) => void;
   addCustom: (title: string) => void;
   removeSlot: (key: string) => void;
   select: (key: string | null) => void;
@@ -44,6 +45,7 @@ export const useStore = create<ToolState>()(
   persist(
     (set, get) => ({
       seeded: false,
+      seedVersion: 0,
       snapshot: null,
       slots: {},
       selectedKey: null,
@@ -54,10 +56,11 @@ export const useStore = create<ToolState>()(
         get().importRaw({ courses }, drafts, label);
       },
 
-      importRaw: (raw, drafts, label) => {
+      importRaw: (raw, drafts, label, seedVersion) => {
         const sources = toSources(raw);
         set({
           seeded: true,
+          seedVersion: Math.max(get().seedVersion, seedVersion ?? 0),
           snapshot: snapshotFromRaw(raw, label),
           slots: mergeSlots(get().slots, sources, raw, drafts),
           boardOpen: true,

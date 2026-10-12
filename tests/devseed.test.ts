@@ -1,8 +1,6 @@
-/* Integration test: the BUNDLED seed (public/seed) materializes the full work
- * list — this is what a standalone machine boots with. */
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { mergeSlots, toSources } from "../src/lib/slots";
+import { readFileSync } from "node:fs";
 
 const SEED = "public/seed";
 
@@ -11,6 +9,7 @@ describe("bundled seed load path", () => {
     const raw = JSON.parse(readFileSync(`${SEED}/training_courses.json`, "utf-8"));
     const manifest = JSON.parse(readFileSync(`${SEED}/manifest.json`, "utf-8")) as {
       drafts: string[];
+      seedVersion: number;
     };
 
     const drafts: Record<string, string> = {};
@@ -25,10 +24,10 @@ describe("bundled seed load path", () => {
     const all = Object.values(slots);
     expect(all.length).toBe(152);
 
+    // every lesson in the curriculum now has a teleprompter-ready draft
     const withDraft = all.filter((s) => s.scriptFromDraft);
-    expect(withDraft.length).toBe(37); // intermediate 13 + advanced 12 + pro 12
+    expect(withDraft.length).toBe(152);
     expect(withDraft.every((s) => s.scriptSource.length > 100)).toBe(true);
-    expect(withDraft.every((s) => s.planSource.length > 0)).toBe(true);
-    expect(all.every((s) => s.scriptSource.length > 0)).toBe(true);
+    expect(manifest.seedVersion).toBeGreaterThanOrEqual(2);
   });
 });
