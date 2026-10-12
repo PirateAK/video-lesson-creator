@@ -6,7 +6,7 @@ import { persist, createJSONStorage } from "zustand/middleware";
 import { get as idbGet, set as idbSet, del as idbDel } from "idb-keyval";
 
 import { mergeSlots, snapshotFromRaw, toSources, type RawSnapshot } from "./slots";
-import type { AppSnapshot, Slot, SlotStatus } from "./types";
+import type { AppSnapshot, Slot, SlotStatus, TakeMeta } from "./types";
 
 const idbStorage = {
   getItem: async (name: string) => (await idbGet(name)) ?? null,
@@ -35,6 +35,9 @@ interface ToolState {
   setNotes: (key: string, notes: string) => void;
   setScript: (key: string, text: string) => void;
   setPlan: (key: string, text: string) => void;
+  setTakes: (key: string, takes: TakeMeta[]) => void;
+  renameTake: (key: string, takeId: string, label: string) => void;
+  markTakeExported: (key: string, takeId: string) => void;
 }
 
 export const useStore = create<ToolState>()(
@@ -85,6 +88,7 @@ export const useStore = create<ToolState>()(
               notes: "",
               scriptOverride: null,
               planOverride: null,
+              takes: [],
             },
           },
         });
@@ -126,10 +130,56 @@ export const useStore = create<ToolState>()(
         if (!slot) return;
         set({ slots: { ...get().slots, [key]: { ...slot, planOverride: text } } });
       },
+
+      setTakes: (key, takes) => {
+        const slot = get().slots[key];
+        if (!slot) return;
+        set({ slots: { ...get().slots, [key]: { ...slot, takes } } });
+      },
+
+      renameTake: (key, takeId, label) => {
+        const slot = get().slots[key];
+        if (!slot) return;
+        set({
+          slots: {
+            ...get().slots,
+            [key]: { ...slot, takes: slot.takes.map((t) => (t.id === takeId ? { ...t, label } : t)) },
+          },
+        });
+      },
+
+      markTakeExported: (key, takeId) => {
+        const slot = get().slots[key];
+        if (!slot) return;
+        set({
+          slots: {
+            ...get().slots,
+            [key]: {
+              ...slot,
+              takes: slot.takes.map((t) =>
+                t.id === takeId && !t.exportedAt ? { ...t, exportedAt: new Date().toISOString() } : t,
+              ),
+            },
+          },
+        });
+      },
     }),
     {
       name: "vlc-workspace",
       storage: createJSONStorage(() => idbStorage),
+      // slots created before takes existed lack the array — normalize on load
+      onRehydrateStorage: () => (state) => {
+        if (!state?.slots) return;
+        const slots = { ...state.slots };
+        let changed = false;
+        for (const k of Object.keys(slots)) {
+          if (!Array.isArray(slots[k].takes)) {
+            slots[k] = { ...slots[k], takes: [] };
+            changed = true;
+          }
+        }
+        if (changed) useStore.setState({ slots });
+      },
     },
   ),
 );

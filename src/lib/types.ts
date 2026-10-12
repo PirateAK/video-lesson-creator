@@ -33,6 +33,17 @@ export interface ParsedPlan {
 }
 
 /** Everything the tool knows about one work item. Persisted. */
+export interface TakeMeta {
+  id: string;
+  label: string;
+  createdAt: string;
+  durationSec: number;
+  sizeBytes: number;
+  mime: string;
+  exportedAt: string | null;
+  trimmedFrom: string | null;
+}
+
 export interface Slot {
   key: string; // `${courseId}/${lessonId}` or `custom/${id}`
   custom: boolean;
@@ -54,6 +65,7 @@ export interface Slot {
   notes: string;
   scriptOverride: string | null;
   planOverride: string | null;
+  takes: TakeMeta[];
 }
 
 /** Snapshot of the instructor app's data, imported once and re-importable. */

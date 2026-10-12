@@ -1,0 +1,507 @@
+/* 🎥 Recorder — camera/mic preview + teleprompter + takes.
+ * Records through MediaRecorder, stores blobs in IndexedDB, keeps metadata on
+ * the slot. Trim + download live here too. */
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useStore } from "../lib/store";
+import {
+  deleteTakeBlob,
+  exportFileName,
+  formatDuration,
+  getTakeBlob,
+  pickMimeType,
+  putTakeBlob,
+  statusAfterRecording,
+  type TakeMeta,
+} from "../lib/takes";
+import { clampTrim } from "../lib/takes";
+import { trimTake } from "../lib/trim";
+import type { Slot } from "../lib/types";
+
+interface DeviceOption {
+  deviceId: string;
+  label: string;
+}
+
+export default function Recorder({ slot }: { slot: Slot }) {
+  const setStatus = useStore((s) => s.setStatus);
+  const setTakes = useStore((s) => s.setTakes);
+  const renameTake = useStore((s) => s.renameTake);
+  const markTakeExported = useStore((s) => s.markTakeExported);
+
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const chunksRef = useRef<BlobPart[]>([]);
+  const prompterRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number>(0);
+  const startRef = useRef<number>(0);
+
+  const [mime] = useState(() => pickMimeType());
+  const [cameras, setCameras] = useState<DeviceOption[]>([]);
+  const [mics, setMics] = useState<DeviceOption[]>([]);
+  const [cameraId, setCameraId] = useState<string>("");
+  const [micId, setMicId] = useState<string>("");
+  const [streamError, setStreamError] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+  const [recording, setRecording] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
+  const [prompting, setPrompting] = useState(false);
+  const [promptSpeed, setPromptSpeed] = useState(55); // px per second
+  const [promptSize, setPromptSize] = useState(24);
+  const [renamingId, setRenamingId] = useState<string | null>(null);
+  const [trimId, setTrimId] = useState<string | null>(null);
+  const [trimBusy, setTrimBusy] = useState(false);
+  const [trimNote, setTrimNote] = useState<string | null>(null);
+  const takes = slot.takes ?? [];
+
+  const script = slot.scriptOverride ?? slot.scriptSource;
+
+  // ---- camera / mic stream -------------------------------------------------
+  const stopStream = () => {
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    streamRef.current = null;
+    setReady(false);
+  };
+
+  const startStream = useCallback(async (camId: string, mId: string) => {
+    stopStream();
+    setStreamError(null);
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setStreamError("This browser doesn't support camera recording (needs https or localhost).");
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: camId ? { deviceId: { exact: camId } } : true,
+        audio: mId ? { deviceId: { exact: mId } } : true,
+      });
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+        void videoRef.current.play().catch(() => undefined);
+      }
+      setReady(true);
+      // fill device lists — real labels only exist once permission is granted
+      const list = await navigator.mediaDevices.enumerateDevices();
+      setCameras(list.filter((d) => d.kind === "videoinput").map((d) => ({ deviceId: d.deviceId, label: d.label || "Camera" })));
+      setMics(list.filter((d) => d.kind === "audioinput").map((d) => ({ deviceId: d.deviceId, label: d.label || "Microphone" })));
+    } catch (err) {
+      setReady(false);
+      setStreamError(
+        err instanceof Error && err.name === "NotAllowedError"
+          ? "Camera/microphone permission denied — allow access in the browser bar and retry."
+          : `Could not start the camera: ${err instanceof Error ? err.message : "unknown error"}`,
+      );
+    }
+  }, []);
+
+  useEffect(() => {
+    void startStream(cameraId, micId);
+    return stopStream;
+    // restart only when the creator picks a device; first run uses defaults
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cameraId, micId]);
+
+  // ---- recording ------------------------------------------------------------
+  const startRecording = () => {
+    if (!streamRef.current || recording) return;
+    if (!mime) {
+      setStreamError("This browser can't record video (MediaRecorder unavailable).");
+      return;
+    }
+    chunksRef.current = [];
+    recorderRef.current = new MediaRecorder(streamRef.current, { mimeType: mime });
+    recorderRef.current.ondataavailable = (e) => {
+      if (e.data.size > 0) chunksRef.current.push(e.data);
+    };
+    recorderRef.current.onstop = () => {
+      const blob = new Blob(chunksRef.current, { type: mime });
+      const durationSec = (Date.now() - startRef.current) / 1000;
+      const take: TakeMeta = {
+        id: crypto.randomUUID(),
+        label: `Take ${takes.length + 1}`,
+        createdAt: new Date().toISOString(),
+        durationSec,
+        sizeBytes: blob.size,
+        mime,
+        exportedAt: null,
+        trimmedFrom: null,
+      };
+      void putTakeBlob(take.id, blob).then(() => {
+        setTakes(slot.key, [...takes, take]);
+        setStatus(slot.key, statusAfterRecording(slot.status));
+      });
+    };
+    startRef.current = Date.now();
+    setElapsed(0);
+    recorderRef.current.start(500);
+    setRecording(true);
+    setPrompting(true); // the prompter starts scrolling with the take
+  };
+
+  const stopRecording = () => {
+    recorderRef.current?.stop();
+    setRecording(false);
+    setPrompting(false);
+  };
+
+  useEffect(() => {
+    if (!recording) return;
+    const t = setInterval(() => setElapsed((Date.now() - startRef.current) / 1000), 250);
+    return () => clearInterval(t);
+  }, [recording]);
+
+  // ---- teleprompter ---------------------------------------------------------
+  useEffect(() => {
+    if (!prompting) return;
+    let last = performance.now();
+    const step = (now: number) => {
+      const dt = (now - last) / 1000;
+      last = now;
+      const el = prompterRef.current;
+      if (el) {
+        const max = el.scrollHeight - el.clientHeight;
+        el.scrollTop = Math.min(el.scrollTop + promptSpeed * dt, max);
+        if (el.scrollTop >= max) {
+          setPrompting(false);
+          return;
+        }
+      }
+      rafRef.current = requestAnimationFrame(step);
+    };
+    rafRef.current = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [prompting, promptSpeed]);
+
+  const restartPrompter = () => {
+    if (prompterRef.current) prompterRef.current.scrollTop = 0;
+  };
+
+  // ---- takes: download / delete / trim ---------------------------------------
+  const download = async (take: TakeMeta) => {
+    const blob = await getTakeBlob(take.id);
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = exportFileName(slot.courseId, slot.key.split("/").pop() ?? "lesson", take);
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    markTakeExported(slot.key, take.id);
+  };
+
+  const remove = async (take: TakeMeta) => {
+    if (!confirm(`Delete "${take.label}"? This can't be undone.`)) return;
+    await deleteTakeBlob(take.id);
+    setTakes(slot.key, takes.filter((t) => t.id !== take.id));
+    if (trimId === take.id) setTrimId(null);
+  };
+
+  const saveTrim = async (take: TakeMeta, inSec: number, outSec: number) => {
+    setTrimBusy(true);
+    setTrimNote(null);
+    try {
+      const blob = await getTakeBlob(take.id);
+      if (!blob) throw new Error("Take data missing.");
+      const trimmed = await trimTake(blob, inSec, outSec, take.mime);
+      const newTake: TakeMeta = {
+        id: crypto.randomUUID(),
+        label: `${take.label} (trimmed)`,
+        createdAt: new Date().toISOString(),
+        durationSec: outSec - inSec,
+        sizeBytes: trimmed.size,
+        mime: take.mime,
+        exportedAt: null,
+        trimmedFrom: take.id,
+      };
+      await putTakeBlob(newTake.id, trimmed);
+      setTakes(slot.key, [...takes, newTake]);
+      setTrimNote(`Saved "${newTake.label}" — ${formatDuration(newTake.durationSec)}.`);
+      setTrimId(null);
+    } catch (err) {
+      setTrimNote(err instanceof Error ? err.message : "Trim failed.");
+    } finally {
+      setTrimBusy(false);
+    }
+  };
+
+  return (
+    <section className="card side-panel recorder">
+      <h3>🎥 Record the take</h3>
+
+      <div className="rec-device-row">
+        <select aria-label="Camera" value={cameraId} onChange={(e) => setCameraId(e.target.value)}>
+          <option value="">Default camera</option>
+          {cameras.map((d) => (
+            <option key={d.deviceId} value={d.deviceId}>{d.label}</option>
+          ))}
+        </select>
+        <select aria-label="Microphone" value={micId} onChange={(e) => setMicId(e.target.value)}>
+          <option value="">Default microphone</option>
+          {mics.map((d) => (
+            <option key={d.deviceId} value={d.deviceId}>🎙 {d.label}</option>
+          ))}
+        </select>
+      </div>
+
+      {streamError && <div className="note-bad small">{streamError}</div>}
+
+      <div className={`rec-stage ${recording ? "recording" : ""}`}>
+        <div className="rec-cam">
+          <video ref={videoRef} muted playsInline className="rec-video" />
+          {!ready && !streamError && <div className="rec-placeholder">Starting camera…</div>}
+          {recording && (
+            <div className="rec-badge">
+              <span className="rec-dot" /> REC {formatDuration(elapsed)}
+            </div>
+          )}
+        </div>
+
+        <div className="prompter-col">
+          <div className="prompter-controls">
+            <button className="btn small" onClick={() => setPrompting((v) => !v)} disabled={!script}>
+              {prompting ? "⏸ Pause script" : "▶ Scroll script"}
+            </button>
+            <button className="btn small ghost" onClick={restartPrompter} disabled={recording}>
+              ⤒ Top
+            </button>
+            <label className="small muted">
+              Speed
+              <input
+                type="range"
+                min={15}
+                max={180}
+                value={promptSpeed}
+                onChange={(e) => setPromptSpeed(Number(e.target.value))}
+              />
+            </label>
+            <label className="small muted">
+              Size
+              <input
+                type="range"
+                min={16}
+                max={44}
+                value={promptSize}
+                onChange={(e) => setPromptSize(Number(e.target.value))}
+              />
+            </label>
+          </div>
+          <div
+            ref={prompterRef}
+            className="prompter"
+            style={{ fontSize: `${promptSize}px` }}
+            aria-label="Teleprompter script"
+          >
+            {script.split(/\n{2,}/).map((para, i) => (
+              <p key={i}>{para.trim()}</p>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="rec-actions">
+        {!recording ? (
+          <button className="btn primary" disabled={!ready} onClick={startRecording}>
+            ⏺ Record take
+          </button>
+        ) : (
+          <button className="btn danger" onClick={stopRecording}>
+            ⏹ Stop ({formatDuration(elapsed)})
+          </button>
+        )}
+        <span className="muted small">
+          The script scrolls while you record — pace it with Speed. Takes are saved on this machine.
+        </span>
+      </div>
+
+      <h3 style={{ marginTop: 18 }}>🎞 Takes ({takes.length})</h3>
+      {takes.length === 0 && <p className="muted small">No takes yet — record one above.</p>}
+      <div className="take-list">
+        {takes.map((take) => (
+          <TakeCard
+            key={take.id}
+            take={take}
+            renaming={renamingId === take.id}
+            onStartRename={() => setRenamingId(take.id)}
+            onRename={(label) => {
+              renameTake(slot.key, take.id, label);
+              setRenamingId(null);
+            }}
+            onDownload={() => void download(take)}
+            onDelete={() => void remove(take)}
+            onTrim={() => setTrimId(trimId === take.id ? null : take.id)}
+          />
+        ))}
+      </div>
+
+      {trimId && (() => {
+        const take = takes.find((t) => t.id === trimId);
+        if (!take) return null;
+        return (
+          <TrimPanel
+            take={take}
+            busy={trimBusy}
+            note={trimNote}
+            onSave={(a, b) => void saveTrim(take, a, b)}
+          />
+        );
+      })()}
+
+      <p className="muted small" style={{ marginTop: 14 }}>
+        Workflow: export the keeper → upload it to your video host → paste the URL into the app's
+        Course Manager. The slot flips to <strong>live in app</strong> on the board automatically.
+      </p>
+    </section>
+  );
+}
+
+function TakeCard({
+  take,
+  renaming,
+  onStartRename,
+  onRename,
+  onDownload,
+  onDelete,
+  onTrim,
+}: {
+  take: TakeMeta;
+  renaming: boolean;
+  onStartRename: () => void;
+  onRename: (label: string) => void;
+  onDownload: () => void;
+  onDelete: () => void;
+  onTrim: () => void;
+}) {
+  const urlRef = useRef<string | null>(null);
+  useEffect(() => {
+    let revoke: string | null = null;
+    void getTakeBlob(take.id).then((blob) => {
+      if (blob) {
+        revoke = URL.createObjectURL(blob);
+        urlRef.current = revoke;
+        const v = document.getElementById(`take-video-${take.id}`) as HTMLVideoElement | null;
+        if (v) v.src = revoke;
+      }
+    });
+    return () => {
+      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [take.id]);
+
+  return (
+    <div className="take-card">
+      <video id={`take-video-${take.id}`} controls playsInline className="take-video" />
+      <div className="take-info">
+        {renaming ? (
+          <form
+            className="row"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const input = (e.currentTarget.elements.namedItem("label") as HTMLInputElement);
+              onRename(input.value.trim() || take.label);
+            }}
+          >
+            <input name="label" type="text" defaultValue={take.label} autoFocus />
+            <button className="btn small" type="submit">Save</button>
+          </form>
+        ) : (
+          <strong className="take-label" onClick={onStartRename} title="Click to rename">
+            {take.label}
+          </strong>
+        )}
+        <div className="muted small">
+          {formatDuration(take.durationSec)} · {(take.sizeBytes / 1024 / 1024).toFixed(1)} MB ·{" "}
+          {take.createdAt.slice(0, 16).replace("T", " ")}
+          {take.trimmedFrom ? " · trimmed" : ""}
+        </div>
+        <div className="take-actions">
+          <button className="btn small" onClick={onTrim}>✂ Trim</button>
+          <button className="btn small primary" onClick={onDownload}>
+            ⬇ Export {take.exportedAt ? "again" : ""}
+          </button>
+          <button className="btn small ghost" onClick={onDelete}>🗑</button>
+        </div>
+        {take.exportedAt && (
+          <div className="small" style={{ color: "var(--good)" }}>
+            Exported {take.exportedAt.slice(0, 16).replace("T", " ")} — upload to your host, then
+            paste the URL in Course Manager.
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function TrimPanel({
+  take,
+  busy,
+  note,
+  onSave,
+}: {
+  take: TakeMeta;
+  busy: boolean;
+  note: string | null;
+  onSave: (inSec: number, outSec: number) => void;
+}) {
+  const [inSec, setIn] = useState(0);
+  const [outSec, setOut] = useState(Math.min(5, take.durationSec));
+
+  const setClamped = (a: number, b: number) => {
+    const c = clampTrim(a, b, take.durationSec);
+    setIn(c.inSec);
+    setOut(c.outSec);
+  };
+
+  const seek = (sec: number) => {
+    const v = document.getElementById(`take-video-${take.id}`) as HTMLVideoElement | null;
+    if (v) v.currentTime = sec;
+  };
+
+  return (
+    <div className="trim-panel">
+      <strong>✂ Trim "{take.label}"</strong>
+      <div className="trim-row">
+        <label className="small">
+          Start
+          <input
+            type="range"
+            min={0}
+            max={Math.max(0, take.durationSec)}
+            step={0.1}
+            value={inSec}
+            onChange={(e) => setClamped(Number(e.target.value), outSec)}
+          />
+          <span className="trim-val">{formatDuration(inSec)}</span>
+        </label>
+        <button className="btn small ghost" onClick={() => seek(inSec)}>⏪ Preview start</button>
+      </div>
+      <div className="trim-row">
+        <label className="small">
+          End
+          <input
+            type="range"
+            min={0}
+            max={Math.max(0, take.durationSec)}
+            step={0.1}
+            value={outSec}
+            onChange={(e) => setClamped(inSec, Number(e.target.value))}
+          />
+          <span className="trim-val">{formatDuration(outSec)}</span>
+        </label>
+        <button className="btn small ghost" onClick={() => seek(outSec)}>⏩ Preview end</button>
+      </div>
+      <div className="row" style={{ alignItems: "center" }}>
+        <button
+          className="btn small primary"
+          disabled={busy || outSec - inSec < 0.5}
+          onClick={() => onSave(inSec, outSec)}
+        >
+          {busy ? "Trimming…" : `Save trimmed take (${formatDuration(outSec - inSec)})`}
+        </button>
+        <span className="muted small">Saved as a new take — the original stays untouched.</span>
+      </div>
+      {note && <div className="small" style={{ color: "var(--info)" }}>{note}</div>}
+    </div>
+  );
+}

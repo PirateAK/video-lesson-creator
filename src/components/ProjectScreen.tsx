@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { effectivePlan, effectiveScript, useStore } from "../lib/store";
 import { isPlaceholderUrl } from "../lib/types";
+import Recorder from "./Recorder";
 
 const STATUSES = ["not_started", "recorded", "drafted", "accepted"] as const;
 const STATUS_LABEL: Record<string, string> = {
@@ -141,13 +142,7 @@ export default function ProjectScreen({ slotKey }: { slotKey: string }) {
         </details>
       )}
 
-      <section className="card side-panel next-up">
-        <h3>🎥 Recorder &amp; timeline</h3>
-        <p className="muted small">
-          Camera recording with teleprompter, takes, and the timeline editor arrive in the next
-          build step — this screen already carries the full prep kit.
-        </p>
-      </section>
+      <Recorder slot={slot} />
     </div>
   );
 }

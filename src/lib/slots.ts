@@ -139,6 +139,7 @@ export function mergeSlots(
       notes: "",
       scriptOverride: null,
       planOverride: null,
+      takes: [],
     };
     next[fresh.key] = prior
       ? {
@@ -147,6 +148,7 @@ export function mergeSlots(
           notes: prior.notes,
           scriptOverride: prior.scriptOverride,
           planOverride: prior.planOverride,
+          takes: prior.takes ?? [],
         }
       : fresh;
   }
