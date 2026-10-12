@@ -35,6 +35,7 @@ export default function Recorder({ slot }: { slot: Slot }) {
   const prompterRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number>(0);
   const startRef = useRef<number>(0);
+  const promptPosRef = useRef(0); // fractional scroll position (scrollTop truncates)
 
   const [mime] = useState(() => pickMimeType());
   const [cameras, setCameras] = useState<DeviceOption[]>([]);
@@ -46,7 +47,7 @@ export default function Recorder({ slot }: { slot: Slot }) {
   const [recording, setRecording] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [prompting, setPrompting] = useState(false);
-  const [promptSpeed, setPromptSpeed] = useState(55); // px per second
+  const [promptSpeed, setPromptSpeed] = useState(40); // px per second
   const [promptSize, setPromptSize] = useState(24);
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [trimId, setTrimId] = useState<string | null>(null);
@@ -154,15 +155,20 @@ export default function Recorder({ slot }: { slot: Slot }) {
   // ---- teleprompter ---------------------------------------------------------
   useEffect(() => {
     if (!prompting) return;
+    const el = prompterRef.current;
+    if (el) promptPosRef.current = el.scrollTop;
     let last = performance.now();
     const step = (now: number) => {
       const dt = (now - last) / 1000;
       last = now;
-      const el = prompterRef.current;
-      if (el) {
-        const max = el.scrollHeight - el.clientHeight;
-        el.scrollTop = Math.min(el.scrollTop + promptSpeed * dt, max);
-        if (el.scrollTop >= max) {
+      const el2 = prompterRef.current;
+      if (el2) {
+        const max = el2.scrollHeight - el2.clientHeight;
+        // accumulate fractionally — assigning sub-pixel steps to scrollTop
+        // truncates to 0, which made slow speeds look "off"
+        promptPosRef.current = Math.min(promptPosRef.current + promptSpeed * dt, max);
+        el2.scrollTop = promptPosRef.current;
+        if (promptPosRef.current >= max) {
           setPrompting(false);
           return;
         }
@@ -174,6 +180,7 @@ export default function Recorder({ slot }: { slot: Slot }) {
   }, [prompting, promptSpeed]);
 
   const restartPrompter = () => {
+    promptPosRef.current = 0;
     if (prompterRef.current) prompterRef.current.scrollTop = 0;
   };
 
@@ -266,11 +273,11 @@ export default function Recorder({ slot }: { slot: Slot }) {
               ⤒ Top
             </button>
             <label className="small muted">
-              Speed
+              Speed {promptSpeed}
               <input
                 type="range"
-                min={15}
-                max={180}
+                min={6}
+                max={150}
                 value={promptSpeed}
                 onChange={(e) => setPromptSpeed(Number(e.target.value))}
               />
