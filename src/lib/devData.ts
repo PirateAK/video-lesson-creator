@@ -1,8 +1,13 @@
-/* Dev-only seed: pulls the sibling instructor repo's data directly so the tool
- * boots preloaded inside the workspace. In production/local use the same data
- * arrives through the Import panel (src/lib/importer.ts). */
-import coursesJson from "../../../../data/training_courses.json";
+/* Optional dev seed from the sibling instructor repo (sandbox/workspace only).
+ * Uses import.meta.glob so a MISSING sibling repo resolves to nothing instead
+ * of breaking the dev server — on a standalone machine this simply yields null. */
 import type { RawSnapshot } from "./slots";
+
+const coursesModules = import.meta.glob("../../../../data/training_courses.json", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+}) as Record<string, string>;
 
 const draftModules = import.meta.glob("../../../../lesson_drafts/**/*.md", {
   query: "?raw",
@@ -10,6 +15,15 @@ const draftModules = import.meta.glob("../../../../lesson_drafts/**/*.md", {
   eager: true,
 }) as Record<string, string>;
 
-export const DEV_COURSES = (coursesJson as unknown as RawSnapshot).courses;
-export const DEV_DRAFTS = draftModules;
-export const DEV_LABEL = "dev snapshot — instructor repo (sibling)";
+export const SIBLING_COURSES: RawSnapshot["courses"] | null = (() => {
+  const raw = Object.values(coursesModules)[0];
+  if (!raw) return null;
+  try {
+    return (JSON.parse(raw) as RawSnapshot).courses;
+  } catch {
+    return null;
+  }
+})();
+
+export const SIBLING_DRAFTS = draftModules;
+export const SIBLING_LABEL = "dev snapshot — instructor repo (sibling)";

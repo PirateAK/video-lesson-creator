@@ -1,0 +1,2585 @@
+{
+  "version": 3,
+  "notes": "Training classes catalog, grouped by category (Fundamentals / Genre-specific / Advanced / Specialized). Each course: category, price 'free' (teaser ships with the app) or 'paid' (unlocked by redemption code / purchase), lessons with video_url (direct MP4 or YouTube/Vimeo link), and optional practice_preset — camera settings the lesson's 'Try it' button loads into the simulator (values snap to the selected camera). Post-processing lessons intentionally have no practice_preset: they teach editing, not camera settings. The free courses are the shipped teasers; sample video URLs are CC0 placeholders (MDN friday.mp4, has audio) — swap in your hosted lessons.",
+  "courses": [
+    {
+      "id": "beginner-class",
+      "category": "Fundamentals",
+      "title": "Beginner Photography Class",
+      "cover_emoji": "🧭",
+      "tagline": "Know your camera before you touch a setting — the complete 11-lesson class",
+      "description": "A complete beginner class built around understanding the camera first, in eleven lessons: the parts and the light (1), camera types and choosing equipment (2), lenses and perspective (3), shooting modes (4), the exposure triangle (5), focus and autofocus (6), composition (7), lighting (8), white balance and color (9), putting it all together in an intentional everyday photo (10), and the workflow that protects your originals — import, organize, select, edit, export (11). Every lesson ends in the app's simulator, so you practice on real controls while you watch.",
+      "level": "Beginner",
+      "price": "free",
+      "lessons": [
+        {
+          "id": "bc-1",
+          "title": "How a Camera Works",
+          "duration_min": 8,
+          "summary": "A photograph begins with light: the lens gathers it, the aperture meters how much passes, the shutter times how long the sensor sees it, and the sensor records the image. Learn the visible parts, then follow the light through a DSLR — where a mirror feeds the optical viewfinder until the shot flips it away — and a mirrorless body, where the sensor itself drives the live view. Designs vary between models; following the light is the map that works on all of them.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/125",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Open the 📷 Camera body tab and tap through all six views: find the lens, the viewfinder or screen, and the shutter button on the DSLR — the pins explain each part's job. Then do it again on the Phone body and notice the same jobs live in different places. Finish by tracing the light out loud: lens → aperture → shutter → sensor, mirror for a DSLR's viewfinder, straight to the sensor on a mirrorless."
+        },
+        {
+          "id": "bc-2",
+          "title": "Camera Types and Choosing Equipment",
+          "duration_min": 8,
+          "summary": "Start with what you want to photograph, not a brand name. Four camera types cover most beginners: a phone, a camera with a built-in lens, a DSLR, and a mirrorless body — each trading convenience against flexibility. Interchangeable-lens cameras add mounts: lenses must physically and electronically fit the body, and compatibility is checked per camera, lens, and adapter — never assumed.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Use the camera picker as your comparison table: switch between Phone, a Canon DSLR (Rebel SL3 — EF mount), and a Canon mirrorless (R50 — RF mount) and watch the Mounted-lens list change with the body. Only compatible lenses ever appear — that is the lesson. Then write down what you most want to photograph, what matters most (convenience, built-in zoom, changing lenses, direct controls), and the simplest setup that meets that need."
+        },
+        {
+          "id": "bc-3",
+          "title": "Lens Basics: Focal Length, Prime vs Zoom, and Perspective",
+          "duration_min": 8,
+          "summary": "Focal length, marked in millimeters, governs how much of the scene fits in the frame — shorter includes more, longer shows a narrower view with the subject larger. A prime lens is one focal length; a zoom covers a range, and neither is automatically better. The other half of the story is where you stand: moving the camera changes perspective — how subject and background relate — and no amount of zooming undoes it. Compare focal lengths from the same position; move your feet for perspective.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Open the Mounted-lens selector and compare lenses on the same photo: a prime (Canon EF 50mm f/1.8 — one focal length, no range to turn) versus a zoom (EF-S 18-55) versus a long zoom (RF 100-400). The 🔍 LENS SWAP badge shows how much tighter each one frames versus your as-shot focal length — that is focal length changing framing from one fixed position. Perspective is the part the simulator can't do: it needs your feet. Take the same shot from two distances in the field and compare how the subject and background relate."
+        },
+        {
+          "id": "bc-4",
+          "title": "Shooting Modes and Camera Settings",
+          "duration_min": 8,
+          "summary": "Shooting modes decide how much of the exposure process you hand over. Auto and Program (P) let the camera make most decisions; aperture-priority (Av or A) has you choose the aperture — your depth-of-field dial — while the camera picks a shutter speed; shutter-priority (Tv or S) is the reverse for controlling motion. Manual (M) gives you both dials, and ISO may be yours or Auto. Labels vary by brand — Canon says Av/Tv where Nikon and Sony say A/S — so learn your own camera's names, and remember the camera's choices have limits in dim light.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/125",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "The simulator puts you in M mode — every dial is yours. First walk all three dials one step each and say out loud which exposure variable each one drives. Then see 'the camera's' side: apply the coach's recommended settings and watch it land on a balanced combination — that's what a program does in a blink. In the field, pick aperture-priority (Av/A) or shutter-priority (Tv/S), change the scene's light without moving much, and note which setting you chose, which the camera adjusted, and whether your ISO is on Auto."
+        },
+        {
+          "id": "bc-5",
+          "title": "The Exposure Triangle",
+          "duration_min": 7,
+          "summary": "Exposure is how bright or dark a photo looks, and three settings control it together. Aperture meters the light through the lens and shapes depth of field — wider (smaller f-number) brightens and blurs the background; narrower keeps more in focus. Shutter speed times the light and shapes motion — faster freezes, slower blurs. ISO sets the sensor's sensitivity — raising it brightens but invites noise. There is no universally 'right' setting: choose the look you want, then balance the other two dials around it.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/125",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Make three versions of the scene in front of you, changing one setting at a time — the simulator's live histogram makes each trade visible. 1) Open the aperture two stops: watch brightness rise AND background blur grow. 2) Speed the shutter two stops: brightness falls; motion effects you'll see in the field. 3) Raise ISO two stops: brightness rises and grain appears. After each, answer the lesson's question: what changed besides the number? When you're ready for the deep dive, the free 7-lesson Mastering the Exposure Triangle class is in your Classes list."
+        },
+        {
+          "id": "bc-6",
+          "title": "Focus and Autofocus Basics",
+          "duration_min": 6,
+          "summary": "Focus placement is the choice of which part of the scene appears sharp — and it's separate from exposure: a perfectly exposed photo can still be sharp in the wrong place. Autofocus is a capable tool, but the photographer guides it onto the intended subject; modes and focus-area controls vary by model, so learn yours rather than mastering them all. And never trust the small screen: a photo that looks sharp in playback can reveal missed focus enlarged — review the important detail up close.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Open the aperture wider than your as-shot value first — that wakes up the ⊹ Focus point, since placement only matters when depth of field is thin. Drag the focus dot onto the subject's detail and watch sharpness bloom there; drag it to the background and watch the subject go soft. That is focus placement. In the field: guide autofocus onto a person's eye or an object's detail, take the photo, then zoom in on playback to check the DETAIL is sharp — if focus missed, place it more deliberately and shoot again."
+        },
+        {
+          "id": "bc-7",
+          "title": "Composition Fundamentals",
+          "duration_min": 6,
+          "summary": "Composition is how elements are arranged in the frame — and every frame includes some things and leaves others out, which is what guides the viewer's attention. Three tools, options rather than rules: balance (a subject needn't be centered to feel settled), leading lines (paths, railings, rows of objects that walk the eye toward the subject), and the rule of thirds (placing important elements off-center near grid lines or intersections). Centered works too, when it suits the subject. The goal is an intentional choice, not a correct one.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "In the field, make three photos of one subject: centered, off-center along a third (turn on your camera's grid display if it has one), and one using a leading line or natural frame like a doorway. Review all three and ask where your eye lands first. In the app, run the same photo through the coach with a style selected and read its composition notes, and use the lens selector to compare wider versus tighter framing of the same scene — framing is literally what gets included."
+        },
+        {
+          "id": "bc-8",
+          "title": "Lighting Basics: Direction, Softness, and Mood",
+          "duration_min": 6,
+          "summary": "Light's direction and quality shape shadows, contrast and mood before any dial is touched. Front light flattens and flatters; side light sculpts — shape and texture show through stronger shadows; backlight rims the subject or silhouettes it, and often tricks the meter into darkening your subject. Softness follows the source's apparent size: bigger or diffused sources make gentle, gradual shadows; small hard sources make crisp edges and contrast. Moving the subject or yourself changes the light in the frame — and the exposure along with it.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "In the field: one subject, three photos — front light, side light, backlight. For each, note where the light comes from, whether the shadow edges are soft or hard, and how the exposure looks. Backlight will try to silhouette your subject; that's the meter reacting to the bright background. In the app, see that reaction directly: use the EV buttons in the histogram guide to darken and brighten and watch the whole shape slide — a backlit frame leans bright while your subject sits dark, and −/EV or spot metering is the rescue. Move the subject or your feet and the light changes with you."
+        },
+        {
+          "id": "bc-9",
+          "title": "White Balance and Color",
+          "duration_min": 6,
+          "summary": "Light sources have color: indoor bulbs lean warm, shade leans cool — and a color cast shifts every color in the frame. White balance is the camera's rendering control: it makes neutral objects — white paper, gray fabric — actually look neutral under the current light. Auto white balance does a decent job but interprets the scene its own way; presets and custom settings hand control back to you. Preset names and results vary by camera, so judge the image, not the label. And a cast isn't always a mistake — a deliberate warm or cool shift is a creative choice.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/125",
+            "aperture": "f/5.6",
+            "white_balance": "auto"
+          },
+          "practice_brief": "The simulator renders white balance for real: keep everything else fixed and cycle the White balance setting — AWB, then Shade (which warms), then Tungsten (which cools to correct warm bulbs) — and watch the colors swing while brightness doesn't move. Judge like the lesson says: which version looks natural, and which makes a better deliberate mood? Then the field version: the same neutral-object subject near a window and again under indoor lights, AWB plus one preset each — note the light source, the setting, and what changed."
+        },
+        {
+          "id": "bc-10",
+          "title": "Taking Better Everyday Photos",
+          "duration_min": 6,
+          "summary": "An intentional photo starts before the shutter: what do I want the viewer to notice? Notice the subject and the light's direction and quality, then choose a viewpoint, framing, focus point, and exposure that support it — changing viewpoint or framing often does more than touching settings. There is no required camera, mode, or gear: the aim is to make choices deliberately and understand their effects. Thoughtful decisions matter more than equipment.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/125",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "The capstone drill uses your whole toolbox. Pick an ordinary subject — a cup, a plant, your desk. Photo 1: snap it without thinking. Photo 2: change at least two choices — move closer or lower, use side light, simplify the background, reframe, refocus, adjust exposure. Add both to the gallery and load each into the coach (🖼️ in the workspace) — compare the two responses; the score difference is your decision difference. Then replay either shot in the simulator: lens swaps for framing, the focus dot for placement, EV for exposure — before-and-after without re-shooting."
+        },
+        {
+          "id": "bc-11",
+          "title": "Basic Photo Organization and Editing",
+          "duration_min": 6,
+          "summary": "The shot isn't finished when the shutter closes. Protect your originals — edit in a way that leaves them intact, or save edited versions as separate copies. Organize consistently (a folder per project or date; findable beats clever). Select with purpose: focus, expression, composition, light, and whether the photo says what you intended. Edit with a light touch — brightness, contrast, and color can lift a photo, while strong changes push it unnatural. The workflow — import, organize, select, edit, export — applies across every camera and program, even when the buttons don't.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/125",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Run the whole workflow in the app: pick a small set into your gallery (import), swipe away the misfires (organize), load your top three into the coach and use its scores and notes to choose favorites (select — say why, out loud). Then on the winner, preview a restrained edit: nudge exposure comp for brightness, try a picture style for contrast, shift white balance for color — the histogram keeps you honest, and the gallery original never changes. When it looks right, recreate those same small moves in your editing app and export a copy — original untouched."
+        }
+      ]
+    },
+    {
+      "id": "intermediate-class",
+      "category": "Fundamentals",
+      "title": "Intermediate Photography Class",
+      "cover_emoji": "🎚️",
+      "tagline": "From knowing the dials to making them obey — the complete 13-lesson class",
+      "description": "The Beginner class built understanding; this class builds operational fluency, in thirteen lessons: manual exposure in practice (1), metering and exposure compensation (2), depth of field as a predictable four-factor system (3), motion and shutter speed as creative choice (4), advanced autofocus (5), composition beyond the basics (6), working with natural light (7), flash and reflectors (8), portrait photography (9), landscape and travel (10), RAW processing (11), color and black-and-white editing (12), and a consistent workflow that protects your originals (13). Every lesson ends in the app's simulator or a field drill with written observations.",
+      "level": "Intermediate",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "ic-1",
+          "title": "Manual Exposure in Practice",
+          "duration_min": 8,
+          "summary": "Manual mode is about consistency: when you choose the settings, the camera can't second-guess the look. Read the meter as a guide, not a command, and build exposures in decision order — the dial that drives the look first (aperture for blur, shutter for motion), the next dial for the light, and ISO to balance. Know the limits: in dim light every dial hits an end, and ISO takes the remainder.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/125",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "The simulator is all-manual — use it to drill the decision order twice on the same photo. Version A (portrait with blurred background): aperture first — open it wide for the look, then shutter, then ISO. Version B (moving subject kept sharp): shutter first — speed it up, then aperture, then ISO. Write down which dial led each version. In the field, photograph both situations for real in Manual and compare your decision notes."
+        },
+        {
+          "id": "ic-2",
+          "title": "Exposure Metering and Exposure Compensation",
+          "duration_min": 8,
+          "summary": "The meter reads reflected light and aims every scene at middle brightness — which is wrong for genuinely bright and genuinely dark subjects. Snow turns gray; dark subjects turn hazy. Exposure compensation shifts the camera's recommendation in stops, brighter or darker, in automatic and semi-automatic modes. Learn where the control lives before you need it, and let the image or histogram referee every correction.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/8"
+          },
+          "practice_brief": "Open the histogram guide (click the histogram) and use its ±EV buttons: push the exposure brighter and darker and watch the whole tonal shape slide — that is exposure compensation, visible. Then the field drill: a light subject on a dark background and a dark subject on a light background, each shot at plain auto exposure and again with compensation both directions. Note the values you preferred. In full Manual there is nothing to compensate — the dials themselves are the adjustment."
+        },
+        {
+          "id": "ic-3",
+          "title": "Depth of Field",
+          "duration_min": 8,
+          "summary": "Depth of field — the zone of acceptably sharp focus — responds to four factors, and aperture is only one. Wider apertures thin it; longer focal lengths thin it at the same framing; focusing closer shrinks it; and the background's distance behind the subject governs how visible the blur is. Predict the zone before you shoot, using all four factors, and let the photograph grade the prediction.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Predict, then check. Open the aperture wider than your as-shot value so depth of field activates, then say all four factors out loud and predict thin or deep before touching anything. Move the focus dot to re-place the zone, swap to a longer lens to thin it further, stop down to deepen. Subject distance and background distance aren't simulated — those two factors are field work: shoot the same subject close and far, with the background near and distant, and grade your predictions."
+        },
+        {
+          "id": "ic-4",
+          "title": "Motion and Shutter Speed",
+          "duration_min": 8,
+          "summary": "Motion is a creative choice. Freezing depends on subject speed, direction, and distance — faster, crossing, and closer all demand more shutter. Slow shutters make motion the story: silk water, light ribbons, panning that keeps the subject recognizable inside streaks. And blur isn't always the subject's fault — camera shake smears the whole frame below your hand-holding floor, tamed by faster shutters, stabilization, or support. Choose the blur you want; fix the blur you don't.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/60",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "The simulator renders motion smear and camera shake honestly. Walk the shutter ladder down from 1/250 and watch the smear grow — that's subject motion becoming visible. Then mount an image-stabilized lens and repeat: the shake floor drops several stops, because stabilization tames YOUR movement, not the subject's. In the field: photograph a moving subject at two shutter speeds — one frozen, one showing motion on purpose — and one handheld frame below your shake floor to study what your own unsteadiness looks like."
+        },
+        {
+          "id": "ic-5",
+          "title": "Advanced Autofocus Techniques",
+          "duration_min": 8,
+          "summary": "Autofocus is a partnership: the camera does the micro-adjustments, you decide what it locks onto. Single mode locks once for stationary subjects; continuous keeps chasing movement. Focus areas trade control for convenience — point, zone, or wide — and tracking plus subject detection are powerful but model-dependent. The review loop (shoot, enlarge, sort, adjust) is where the hit rate actually improves.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/500",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Set the focus mode control (AF-S vs AF-C on most brands) and photograph a moving person or object in continuous mode: choose a focus area, shoot a short series, review enlarged, and count sharp frames. Change ONE variable — area size, or single vs continuous — and shoot another series; compare hit rates. In the simulator, place the focus dot deliberately on the same detail every frame to build the placement reflex the review loop depends on."
+        },
+        {
+          "id": "ic-6",
+          "title": "Composition Beyond the Basics",
+          "duration_min": 7,
+          "summary": "From rules to decisions. Visual weight: brightness, contrast, sharpness, color and faces pull the eye — arrange the weights deliberately so nothing out-pulls your subject by accident. Layers give a flat frame depth: near element, subject, far context. Negative space is emphasis — as long as it stays clean. Viewpoint is the free dial: move before you adjust anything else.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Photograph one subject three ways: built in layers (near element, subject, far context), small inside deliberately clean negative space, and using an unusual balance that still holds together. Review all three and name what pulls the eye first in each — if something out-pulls your subject, re-weigh or exclude it. In the app, the coach's composition notes give you a second opinion on placement."
+        },
+        {
+          "id": "ic-7",
+          "title": "Working with Natural Light",
+          "duration_min": 7,
+          "summary": "From recognizing light to working it. Open shade is the flattering default — soft, even, with a sunlit boundary for depth. Backlight dramatizes — rim glow or silhouette, decided by where the exposure points — and fools the meter. Harsh sun squints and over-contrasts; four fixes in order of ease: shade, position, patience, purpose. Bounce from nearby surfaces is free fill. When the light changes, the exposure changes: move first, adjust second.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/4"
+          },
+          "practice_brief": "Photograph one subject under two different natural lights — open shade and backlight, or shade and sun. For each, note direction and softness, state what you changed to make it work (subject position, your position, or exposure), and choose which version suits the mood. In the app, use the histogram guide's EV buttons to see the meter's reaction you just lived through in the field."
+        },
+        {
+          "id": "ic-8",
+          "title": "Using Flash and Reflectors",
+          "duration_min": 7,
+          "summary": "Light can be redirected or added. A reflector re-routes what already exists — white neutral, silver punchy, gold warm. A flash carries its own sun, and modern metering makes the basic workflow simple. Every added light answers to three levers: position shapes, distance changes brightness fast (the inverse-square rule), and size sets hardness. Ambient exposure owns the room; flash owns the subject. One lever at a time.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/125",
+            "aperture": "f/4"
+          },
+          "practice_brief": "Field drill with one tool at a time: baseline portrait as found (heavy shadow side), then a reflector or white surface opposite the main light — closer, then farther — and finally flash if available, adjusting power or distance one step per frame. Write down which lever moved and what the light did. There's no flash simulation in the app — this lesson is honest field and equipment work."
+        },
+        {
+          "id": "ic-9",
+          "title": "Portrait Photography",
+          "duration_min": 8,
+          "summary": "A strong portrait uses light, focus, composition, and exposure — but settings are the smallest part. Plan subject, location, and light first; direct the subject with actions rather than poses; focus the near eye and scan the frame edges before every shot. Saved recipes (the app's Portrait style carries one) start each session from experience instead of zero.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/2.0"
+          },
+          "practice_brief": "Load the Portrait style from the style selector — it carries a real recipe (wide-aperture priority) that starts your session from experience. Then the field series: a willing subject, open shade or window light, a background that helps. Give actions, not poses; focus the near eye; scan the edges. End by letting the subject pick their favorite frame — their answer teaches you something no histogram can."
+        },
+        {
+          "id": "ic-10",
+          "title": "Landscape and Travel Photography",
+          "duration_min": 8,
+          "summary": "A place is many photographs. Light makes the appointment — scout it with maps and sun position. Collect three kinds of frame everywhere you go: the wide establishing view with a deliberate foreground anchor, the detail the wide frame would swallow, and the scale shot that lets the viewer feel the size. Work the viewpoint instead of taking one frame, and pack for the subject, not the anxiety.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/250",
+            "aperture": "f/8"
+          },
+          "practice_brief": "Load the Landscape style for its recipe and priorities, then photograph a nearby place three ways: the wide establishing view with a foreground anchor, a detail the wide frame would have swallowed, and a scale shot with a person or bicycle against the scene. Review the three as a story — does it say what the place felt like? Note what you would shoot differently at a different hour."
+        },
+        {
+          "id": "ic-11",
+          "title": "Introduction to RAW Processing",
+          "duration_min": 8,
+          "summary": "RAW is the ingredients; JPEG is a finished print the camera made for you. RAW files hold the sensor's nearly untouched readings, which is why they look flat, weigh more, and need software support verified per camera and editor. Edit in a restrained order — exposure, highlights and shadows, contrast, color — with small purposeful steps. The strongest edit is invisible, and the original file never changes.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/125",
+            "aperture": "f/8"
+          },
+          "practice_brief": "Software does the editing — the app helps you choose WHAT deserves editing. Analyze a batch in the coach first: its scores and issues tell you which file has the most to give (the one with recoverable highlights, the nearly-sharp one). Edit that one in your RAW editor using the restrained order, then re-analyze the exported copy to see how far the file traveled. Reasons, not numbers, are the habit."
+        },
+        {
+          "id": "ic-12",
+          "title": "Color and Black-and-White Editing",
+          "duration_min": 7,
+          "summary": "Color and black and white are two languages. Color speaks in relationships — warm against cool, complementary against clashing — edited with restraint rather than cranked saturation. Black and white is a translation, not a filter: hues collapse into tonal weight, texture rises, and separation must be earned by contrast. Choose the language that serves what the photograph is about, and say the purpose in one sentence.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Preview the translation in the simulator: switch the picture style to Monochrome and watch a color photo become a tonal one — does the subject still separate from the background? Choose a photo with a strong color element, make both versions (color adjusted for relationships; mono translated for tone), and write one sentence stating the purpose of each. No sentence, no deliberate choice yet."
+        },
+        {
+          "id": "ic-13",
+          "title": "Building a Consistent Editing Workflow",
+          "duration_min": 8,
+          "summary": "Five stages — import, organize, select, edit, export — with backup riding over all of them. Consistency beats sophistication: findable beats clever. Leave cards untouched until copies are verified; mark favorites with reasons; keep originals sacred and exports separate; and keep a second copy somewhere else, automatic enough to actually happen. The library, not the shoebox.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/125",
+            "aperture": "f/8"
+          },
+          "practice_brief": "The app is the first three stages. Import a small set into your gallery (pick photos), organize by swiping away the misfires, and select favorites by loading each into the coach and recording its score and top issue — reasons on record. The Progress screen becomes your archive habit. Edit the winner in your RAW editor and export a copy; back up originals and exports to a second location, then verify you can find both without searching twice."
+        }
+      ]
+    },
+    {
+      "id": "advanced-class",
+      "category": "Advanced",
+      "title": "Advanced Photography Class",
+      "cover_emoji": "🏆",
+      "tagline": "Master the limits, find your voice — the complete 12-lesson class",
+      "description": "The capstone class, in twelve lessons: dynamic range as deliberate sacrifice (1), off-camera flash (2) and multi-light portraiture (3), composition as visual storytelling (4), the specialist genres and their priority orders (5), long exposure and night technique (6), panorama, focus stacking and HDR (7), color management and print preparation (8), advanced retouching (9), image selection and sequencing (10), developing a personal style (11), and ethics, permission and responsible photography (12). Every lesson ends in the simulator or a field drill with written observations.",
+      "level": "Advanced",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "av-1",
+          "title": "Advanced Exposure and Dynamic Range",
+          "duration_min": 8,
+          "summary": "High-contrast scenes exceed the sensor's span — and something gets lost. Choose what: shadows as graphic, highlights as look, added light to fit the span, or brackets to blend later. The histogram is the forecast: a shape touching both walls is the signal to pick a strategy before the shutter, not in the edit.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/125",
+            "aperture": "f/8"
+          },
+          "practice_brief": "The simulator's histogram guide emulates the strategies: push exposure up and down with the EV buttons and watch which wall the shape approaches — that is the dynamic-range forecast. Then the field drill: one high-contrast scene three ways (protect highlights, protect shadows, bracket two stops apart), writing down what each version sacrificed."
+        },
+        {
+          "id": "av-2",
+          "title": "Off-Camera Flash and Lighting Setups",
+          "duration_min": 8,
+          "summary": "Take the flash off the camera and the light's angle becomes a creative decision. Verify sync, choose a modifier for the shadow quality — size is softness — and learn positions by moving one light through its arc: 45 degrees models, 90 divides, behind rims. Key sets the look; fill softens what the key made. That habit scales to any studio.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/125",
+            "aperture": "f/4"
+          },
+          "practice_brief": "No flash simulation in the app — this drill is honest field and equipment work. Build the one-light portrait: 45 degrees modified, then three positions, then fill from the opposite side. State position and power for every frame. Use the app's portrait style afterward as the baseline the lit version should beat."
+        },
+        {
+          "id": "av-3",
+          "title": "Multiple-Light Portraiture",
+          "duration_min": 8,
+          "summary": "Studio portraiture is one key light doing the main work, plus assistants with single jobs: fill opens the key's shadows, a rim separates subject from background, a background light controls the backdrop alone. Ratios — 2:1 gentle to 8:1 severe — are the taste dial. Build one light at a time, name each job, and keep the portrait you prefer, not the one with the most lights.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/125",
+            "aperture": "f/4"
+          },
+          "practice_brief": "Field and equipment drill: build the four-stage setup — key only, key plus fill, plus rim, plus background — photographing at each stage and writing one line about what the light contributed. The classic patterns (Rembrandt, loop, butterfly, split) are key positions; verify each against the shadow shape you actually produced."
+        },
+        {
+          "id": "av-4",
+          "title": "Advanced Composition and Visual Storytelling",
+          "duration_min": 8,
+          "summary": "Composition carries meaning at the advanced level: gesture tells stories in bodies, color in mood, relationships in the frame. One subject can carry several stories, told by viewpoint and layering — and a sequence of images forms a sentence whose meaning changes with order. Compose for the story, then edit the story into a sequence.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Photograph one subject several ways to tell different stories, add the frames to your gallery, and sequence the strongest three in the workspace — reorder once and note the meaning shift. Load a picture style to hold the mood consistent across the set, and let the coach's reads show which frames carry the story hardest."
+        },
+        {
+          "id": "av-5",
+          "title": "Specialist Genres",
+          "duration_min": 8,
+          "summary": "Skills are shared; genres specialize by priority order. Wildlife demands shutter and patience, sports anticipation, architecture verticals, macro depth discipline, events consistency, food color honesty. The transfer method: take the skills you own, reorder the priorities for the genre's demands, and go deep on one — the others borrow.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/1000",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "The style selector IS this lesson: load Wildlife, Sports, Food, and Night styles in turn and watch each load a different priority order — shutter floors, ISO ceilings, aperture targets. Choose one genre, write its priority order, shoot one session in it, and review against the genre's demands rather than your general standards. Wildlife ethics hold everywhere: the animal's welfare outranks the photograph."
+        },
+        {
+          "id": "av-6",
+          "title": "Long Exposure and Night Photography",
+          "duration_min": 8,
+          "summary": "At night the rules reverse: the tripod is the exposure, focus happens once deliberately on a magnified live view, and metering gives way to test frames scaled into final exposures. Moving lights paint with time — thirty seconds of traffic becomes ribbons. Accept the noise the image earns, keep ISO as low as the shutter allows, and stop when the frames are considered.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "1600",
+            "shutter_speed": "1/8",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "The simulator shows the trade you'll live at night: walk the shutter ladder from 1/8 toward seconds and watch brightness rise while the shake floor falls away — the reason the tripod is the exposure. Then the real drill: a tripod night scene, focused once deliberately, test frame at high ISO, scaled to the final exposure. Record test values and final values and the stops between."
+        },
+        {
+          "id": "av-7",
+          "title": "Panorama, Focus Stacking, and HDR",
+          "duration_min": 8,
+          "summary": "Three limits, three combinations. Framing wider than any lens: panorama. Depth beyond any aperture: focus stacking. Brightness beyond one frame: HDR. All three demand aligned captures — locked camera, consistent settings, generous overlap, one variable changed — and all three are rescues for real limits, not replacements for craft. The best photograph is still sometimes one frame.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/250",
+            "aperture": "f/11"
+          },
+          "practice_brief": "Capture drill: choose the technique that solves a limit you actually hit — a wide panorama with 30% overlap, a close focus stack in even steps, or a two-stop HDR bracket. Combine in software and review honestly for seams, ghosts, and halos. Use the coach on the single frame first to confirm the limit was real before spending the extra captures."
+        },
+        {
+          "id": "av-8",
+          "title": "Color Management and Print Preparation",
+          "duration_min": 8,
+          "summary": "Screens emit light; paper reflects it — print is a translation. Color spaces are boxes, and delivery means the destination's box. Soft proofing rehearses the print so surprises become decisions; export at print size as a separate copy. The two rules that matter: proof first, original untouched.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/250",
+            "aperture": "f/8"
+          },
+          "practice_brief": "The app's role is pre-judgment: analyze the file in the coach and confirm the histogram holds no clipping before it meets paper — and the gallery original stays untouched through every export, exactly as the workflow lesson demands. The soft proofing, export, and physical comparison happen in your editor and print service; note what the proof predicted and what it missed."
+        },
+        {
+          "id": "av-9",
+          "title": "Advanced Retouching and Image Finishing",
+          "duration_min": 8,
+          "summary": "Finishing is surgical: local light where the story needs it, accidents subtracted, targeted color shaping the eye's path. The lines are believable and honest — subtract the accidental, not the factual, and label what AI tools invent. The final test is the thumbnail: a finish that announces itself is a finish too far.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "The simulator's controls are the restrained finish preview: EV for the local-brightness instinct, white balance and picture style for the color path — each move small, each answering 'does this serve the photograph?' Then the surgical layer happens in your editor: dodge, burn, subtract the accidental. Finish with the thumbnail test — small view, beside the original."
+        },
+        {
+          "id": "av-10",
+          "title": "Image Selection and Sequencing",
+          "duration_min": 8,
+          "summary": "The edit is where photographers are made. First pass ruthless and fast — the technically dead go without sentiment. Second pass judged against stated criteria, not mood. Order is meaning: the opening sets, middles develop with varied rhythm, the closing lands. Darlings that break the sequence's rhythm go to a folder of their own.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "The gallery and Progress screen are the editing table: take this week's gallery set, cut the technically dead, judge survivors against stated criteria, and sequence the survivors into a story with a deliberate opening and closing. Load each finalist into the coach — its read is one vote, not the verdict. Write the one-sentence story and verify the sequence tells it."
+        },
+        {
+          "id": "av-11",
+          "title": "Developing a Personal Style",
+          "duration_min": 8,
+          "summary": "Style is found, then chosen. Audit thirty of your own images across four columns — light, color, subject, composition — and name the patterns you never planned. Keep the loved patterns as commitments; practice at the edges you avoid. Borrow technique freely — the voice comes from your own frames, and the fastest route to a generic portfolio is a borrowed style.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "The Progress screen is the audit table: your saved analyses carry scores, styles, and history across shoots. Read them for patterns — which light scores best, which style recurs, what subject keeps returning. Name three patterns (at least one unplanned), write three commitments for the next shoot, and one edge you'll practice. Shoot for the commitments; audit again after."
+        },
+        {
+          "id": "av-12",
+          "title": "Ethics, Permission, and Responsible Photography",
+          "duration_min": 8,
+          "summary": "Advanced skills carry advanced responsibilities. Consent precedes the shutter when people are involved — and publication consent is separate. Selection is a claim: hold it fairly. Editing stays believable and honest, captions included, and AI-assisted inventions are owned. Write your positions down — deliberate responsibility is the advanced photographer's real signature.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Take three of your own photographs and write the ethical review of each: who appears and did they meaningfully consent to photo AND publication, what the frame claims, what was edited, and whether you'd defend it publicly. The app keeps those photos private to your device — a safe place to practice the judgment before the public ever sees a frame."
+        }
+      ]
+    },
+    {
+      "id": "pro-class",
+      "category": "Specialized",
+      "title": "Pro Photography Class",
+      "cover_emoji": "💼",
+      "tagline": "The business of photography — the complete 12-lesson class",
+      "description": "The class that turns craft into a practice, in twelve lessons: finding a professional niche (1), client consultation and briefs (2), pricing and estimates (3), contracts, licensing and usage rights (4), professional shoot planning (5), managing a commercial shoot (6), professional file and backup management (7), client proofing and delivery (8), portfolio and website development (9), marketing and business operations (10), working with assistants and creative teams (11), and professional standards and risk management (12). Legal and insurance specifics are pointed to qualified professionals — this class teaches the vocabulary, the structure, and the habits.",
+      "level": "Pro",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "pr-1",
+          "title": "Finding a Professional Niche",
+          "duration_min": 7,
+          "summary": "You can photograph anything and still need to be known for something. A niche lives where four inputs overlap: interests (what you shoot unpaid), strengths (what your best images share), clients (a market, not one buyer), and working style (the conditions you can sustain). Write the overlap as one sentence, test it against five real client names, and narrow first — widen later.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "The app supplies the evidence for the audit: your Progress screen history and the Advanced style-audit method reveal which subjects and lights you already gravitate toward — and the style selector shows which genres you've practiced. Write the niche sentence from those four inputs, then pressure-test it: list five real potential clients. Five names won't come? Revise the niche toward the names that do."
+        },
+        {
+          "id": "pr-2",
+          "title": "Client Consultation and Briefs",
+          "duration_min": 7,
+          "summary": "An inquiry that starts with 'how much for photos?' must grow into a brief before it becomes a quote. Five questions: goal (what is the photo for), audience (who sees it), deliverables (count, formats, sizes), schedule (dates that are fixed), expectations (locations, style, who approves). Listen for the unsaid, write the brief back in the client's vocabulary, and update it in writing when scope moves.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Written-work drill: take a real or invented five-line inquiry and conduct the five-question consultation in writing — in the client's vocabulary. Produce the one-page brief, send it to a friend playing the client, and let them misunderstand one line. Correcting it in writing IS the lesson. Use the coach on any reference images the client shares to learn the look they mean."
+        },
+        {
+          "id": "pr-3",
+          "title": "Pricing and Estimates",
+          "duration_min": 7,
+          "summary": "Price the iceberg: preparation, shooting, editing, administration — a half-day shoot is routinely a three-day project. License what the image will DO (who, where, how long, exclusive) — clients buy uses, not photographs. Add project expenses and profit, which is not a wage. Present itemized with payment terms and an expiry, so scope changes show which line moves. All example numbers in the lesson are examples, not rates.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Build two estimates: the bakery brief from Lesson 2 with your own rate and hours — consultation, scouting, shoot, editing, admin, license, expenses, margin — and a second brief of your invention. Compare which line surprised you. Then write down the line you were tempted to hide; that's usually the one clients most deserve to see."
+        },
+        {
+          "id": "pr-4",
+          "title": "Contracts, Licensing, and Usage Rights",
+          "duration_min": 7,
+          "summary": "The agreement anchors five things to the brief: scope, payment, usage rights, responsibilities, and resolution — protecting both sides. Usage rights have four dimensions: who uses, where, how long, and exclusively. Walk every agreement from both seats, mark what's unclear, and raise legal specifics with a qualified professional in your jurisdiction. When the client sends THEIR paper, read the license clause first. This lesson teaches vocabulary and questions — it is not legal advice.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Walk the sample agreement twice: once as the photographer (what's protected, what's missing), once as the client (what's unclear in plain language). Write the two questions you'd take to a qualified professional and the two clarifications you'd request from the client. Compare lists with a working photographer if you know one."
+        },
+        {
+          "id": "pr-5",
+          "title": "Professional Shoot Planning",
+          "duration_min": 7,
+          "summary": "Planning is shooting that happens early. Extract the shoot from the approved brief: a shot list (one line per deliverable group — the list is a floor, not a cage), a schedule worked backwards from light and availability, a location plan (positions, light direction, gear staging), an equipment list pulled shot by shot, and one written contingency per likely failure. Shoot day's job becomes execution.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Build the full pre-shoot checklist for a real or invented brief — shot list, backwards schedule, location map, equipment pulled line by line, contingencies written. Scout with the app: test frames at the location analyzed in the coach tell you the light's direction and the histogram's shape before shoot day. Hand the checklist to someone and ask them to break it."
+        },
+        {
+          "id": "pr-6",
+          "title": "Managing a Commercial Shoot",
+          "duration_min": 7,
+          "summary": "The checklist meets the day. Brief everyone: list order, schedule anchors, one role each. Work the list in order — bonus frames welcome, always return. Manage the client in real time: show frames, translate ideas into the list, surface trade-offs with the timeline in hand. When it goes sideways, adapt aloud with pre-decided contingencies. Close with the wrap habit: list verified, gear counted, next step promised.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Run one shoot from your Lesson 5 checklist at any scale, including one deliberate adaptation and the wrap habit. Use the coach on set between setups — a quick read catches exposure drift before the client notices. Write down what went sideways and which pre-decided contingency caught it."
+        },
+        {
+          "id": "pr-7",
+          "title": "Professional File and Backup Management",
+          "duration_min": 7,
+          "summary": "Professionals are judged by what they don't lose. Card discipline: import first, verify counts and spot-checks, and never format until delivery. Working structure that scales: dated, client-coded, originals untouched, exports separated. Backups by 3-2-1 — three copies, two media, one off-site — on a schedule and test-restored. Versioning by structure and date: 'final_final_v2' is the sound of a system that doesn't exist.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Run one shoot's files through the professional path: import, verify, working structure, 3-2-1 backup, test-restore. The app's gallery originals are the model — untouched originals, working previews beside them, everything findable in one minute. Time the whole path; simplify anything too cumbersome to repeat, because a workflow you skip is the one that fails."
+        },
+        {
+          "id": "pr-8",
+          "title": "Client Proofing and Delivery",
+          "duration_min": 7,
+          "summary": "Delivery is part of the product. Proof edited-enough candidates — your strongest, ordered — with written selection rules and a deadline (the deadline is a kindness). Deliver exactly what the brief and license define: folders that name themselves, sizes as agreed, the license summary in writing, and a handoff note. Close the project folder with complete records — the next project's head start.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Run one delivery end to end: proof a set with written rules, gather selections against a deadline, handle over-selection using the estimate's scope line, deliver folders that name themselves with the license summary, and close the project folder — brief, estimate, agreement, proofs, selections, delivered files, all findable in one minute."
+        },
+        {
+          "id": "pr-9",
+          "title": "Portfolio and Website Development",
+          "duration_min": 7,
+          "summary": "A portfolio is an argument for a specific job — not an archive of your best work. Choose the audience first; prove the niche with depth, currency, and range; win the first five images with consistent crops and editing; and verify the site minimums: the niche sentence where a stranger lands, an about page with a real photo, a working contact path, mobile layout. Two audiences means two arguments.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Build or refresh a portfolio for ONE audience: select against the niche's promise using the Advanced selection passes, order for the first five images, and verify the five website minimums. Use the coach's scores across your gallery to find the strongest candidates objectively. Then show it to someone in the target audience and ask what they'd hire you for — their answer grades the argument."
+        },
+        {
+          "id": "pr-10",
+          "title": "Marketing and Business Operations",
+          "duration_min": 7,
+          "summary": "Operations are the quiet half. Every project walks the same ten-stage map — inquiry, consultation, brief, estimate, agreement, planning, shoot, selection, delivery, follow-up — with a template at each stage. Promotion is steady presence: portfolio current, niche channels fed, referrals asked at delivery (the moment of maximum goodwill). The tracking board holds the truth: pending, owed, needs-a-nudge. An hour a week keeps the pipeline alive.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Draw your inquiry-to-delivery map with the templates you own, build the tracking board (a column per stage, a card per inquiry), and run one real or simulated inquiry through every stage — updating the board each time. Book the between-shoots hour: portfolio refresh, one outreach, board updated. The Progress screen doubles as your work-quality tracker across engagements."
+        },
+        {
+          "id": "pr-11",
+          "title": "Working with Assistants and Creative Teams",
+          "duration_min": 7,
+          "summary": "Growing past one pair of hands. Every helper gets a name and a job: assistant, second shooter, stylist, coordinator — ownership, not enthusiasm. One page and five minutes of briefing prevent on-set guessing. On set: quiet, clear, repeated — requests by name, transitions announced to everyone. Close the loop with specific, prompt feedback. The same habits that run clients run teams.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/250",
+            "aperture": "f/4"
+          },
+          "practice_brief": "Run one shoot with at least one helper: write the one-page team brief, hold the five-minute meeting (each person says their job aloud), use named requests and announced transitions on set, and close with specific feedback including one thing they did better than expected. Write down what you'd brief differently next time."
+        },
+        {
+          "id": "pr-12",
+          "title": "Professional Standards and Risk Management",
+          "duration_min": 7,
+          "summary": "The professional's last habit: walk every planned shoot through five risk categories — people (safety outranks photographs), places (permissions verified in writing), equipment (failure points and backups), data (the card discipline applies), reputation (what could this shoot do to your name). One written contingency line per category, and the written positions document — ethics plus risk — becomes the practice's constitution. Insurance questions go to qualified professionals, not videos.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Take a planned shoot through the five-category risk walk in writing: people, places, equipment, data, reputation — one contingency line each. Update the written positions document from the Advanced ethics lesson with the risk habits. In the app, review the ethics positions against real photos: who appears, what the frame claims, would you defend it publicly — the same judgment, now at professional scale."
+        }
+      ]
+    },
+    {
+      "id": "shoot-the-moon",
+      "category": "Specialized",
+      "title": "Shoot the Moon",
+      "cover_emoji": "🌕",
+      "tagline": "The easiest night subject that everyone gets wrong",
+      "description": "A four-lesson romp through moon photography: why the auto modes blow the moon into a white blob (it's a sunlit rock!), phases and moonrise planning, reach and detail, and putting the moon into a landscape. Fun, practical, and the first night subject anyone can nail.",
+      "level": "Intermediate",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "moon-1",
+          "title": "The moon is a sunlit rock",
+          "duration_min": 6,
+          "summary": "The moon isn't a night scene — it's a rock lit by full daylight, which is why auto modes blow it into a white blob. The classic starting card is the Looney 11 rule: f/11, ISO 100, 1/100 second — and equivalents like f/8 at 1/250, ISO 200 read the same. Read the histogram of the disc itself: touching the right wall means the texture is gone. Tripod for sharpness, take many frames, and delete the failures freely.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/8"
+          },
+          "practice_brief": "The reframe drill: expose a night scene normally and watch the moon-shaped highlight clip in the histogram — the auto modes' mistake, visible. Then the Looney 11 card: f/11, ISO 100, 1/100s on the tripod — and its equivalents (f/8, 1/250, ISO 200) to find what your lens and conditions prefer. Take many frames; the keepers cost nothing and the failures teach the exposure."
+        },
+        {
+          "id": "moon-2",
+          "title": "Phases and planning",
+          "duration_min": 6,
+          "summary": "The moon rises about an hour later each day, and its phase changes everything: a full moon rises at sunset with flat, front-lit light; crescents rise near the sun with raking light that carves craters along the terminator. Moon apps predict phase, rise time, and position — plan like the Advanced class taught.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/60",
+            "aperture": "f/8"
+          },
+          "practice_brief": "Phase drill: expose the crescent mood — the dark side needs ISO and wider aperture to show earthshine, while the lit crescent edge needs discipline. Two moons, two exposures, one simulator: walk both exposure cards and watch the terminator detail appear."
+        },
+        {
+          "id": "moon-3",
+          "title": "Reach and detail",
+          "duration_min": 6,
+          "summary": "The moon fills the frame only through serious reach — 600mm effective and up. But detail comes from discipline, not reach alone: tripod, manual focus on the terminator using live-view magnification, and the f/8–f/11 range where most lenses are sharpest. Take multiple frames at each setting — atmospheric steadiness changes between shots — and crop with intent.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/320",
+            "aperture": "f/11"
+          },
+          "practice_brief": "Reach drill with the lens selector: mount the longest lens in the list and watch the swap badge grow the moon. Then the sharpness walk: f/5.6, f/8, f/11 on the same disc, tripod-mounted, three frames each — atmospheric steadiness varies between identical frames, and one of the multiples is always sharper. Manual focus on the terminator edge, live view magnified."
+        },
+        {
+          "id": "moon-4",
+          "title": "The moon in the landscape",
+          "duration_min": 6,
+          "summary": "Put the moon in a scene and the two-brightness problem appears: expose for the landscape and the moon becomes a blown blob; expose for the moon and the land goes black. Decide early — silhouette composition, or bracket for blending the Advanced exposure way. Moon apps predict where it rises against your landmarks.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/30",
+            "aperture": "f/8"
+          },
+          "practice_brief": "The two-brightness drill: expose for the landscape and watch the disc clip; expose for the disc and watch the land die. Both are legitimate frames — decide which one you're making. Then the position bonus: moon apps show where it rises against your landmark, and the simulator's EV walk rehearses the compromise."
+        },
+        {
+          "id": "moon-5",
+          "title": "Beyond the full moon",
+          "duration_min": 6,
+          "summary": "The moon's moods: crescent slivers need longer exposures and show earthshine on the dark side; eclipses turn copper and need a stop or two more than the full moon; moonbows exist for the devoted. Build your exposure cards per phase — then the next full moon is a planned shot, not a lucky one.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "800",
+            "shutter_speed": "1/15",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "The card drill: build your exposure cards — full moon, crescent, eclipse — as one-page plans per phase. Then the assignment: shoot the next full moon with the plan, and one crescent within the week. The app's coach reviews both; the moon keeps its secrets for nobody who planned."
+        }
+      ]
+    },
+    {
+      "id": "following-the-rainbow",
+      "category": "Specialized",
+      "title": "Following the Rainbow",
+      "cover_emoji": "🌈",
+      "tagline": "The weather-reader's party trick — find it, expose it, compose it",
+      "description": "A four-lesson game of anticipation: the geometry that makes rainbows appear (sun behind, rain ahead), the exposure trick that keeps the arc vivid, composition that gives the sky-filling guest a subject, and the weather-reader's habit that finds them before other people do.",
+      "level": "Beginner",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "rb-1",
+          "title": "Chasing the geometry",
+          "duration_min": 6,
+          "summary": "Rainbows obey geometry, not luck: the sun must be BEHIND you and the rain in front, with the sun low in the sky. When you see one, turn your back to the sun first — then compose. The arc's center is always the shadow of your own head.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/8"
+          },
+          "practice_brief": "Geometry drill, in the field after rain with breaking sun: turn your back to the sun first, find the arc, and photograph it. Note the sun's height — low sun means a taller arc. No rainbow today? The simulator can't fake one, but the landscape style readies the scene for when the sky cooperates."
+        },
+        {
+          "id": "rb-2",
+          "title": "Exposure and the dim arc",
+          "duration_min": 6,
+          "summary": "The arc is one to two stops dimmer than the sky around it — so the meter's guess washes it out. Underexpose slightly to saturate it, and remove your polarizer (polarizers dim rainbows, the opposite of every other sky effect). A darker background sky makes the same arc more vivid.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/320",
+            "aperture": "f/8"
+          },
+          "practice_brief": "The exposure trick in the simulator: darken the frame one stop with EV and watch a dim band gain saturation — the rainbow's advantage is contrast against a darkened sky. Then the field version: shoot the next arc at 0 and −1 EV and compare which holds the colors."
+        },
+        {
+          "id": "rb-3",
+          "title": "Composition with a sky-filling guest",
+          "duration_min": 6,
+          "summary": "The rainbow is huge — so give it a subject. Wide to include the full semicircle, or tight on where it touches down; a tree, a road, a person under the arc turns a weather event into a photograph. And when the fainter second rainbow appears, decide: both, or isolate the bright one.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/320",
+            "aperture": "f/8"
+          },
+          "practice_brief": "Composition drill: the arc alone is a snapshot. Wide frame with a foreground anchor under the arc, then a tight frame where it touches the ground — two photographs, two stories. Spot the secondary bow and decide deliberately: include the pair or isolate the star."
+        },
+        {
+          "id": "rb-4",
+          "title": "The weather-reader's habit",
+          "duration_min": 6,
+          "summary": "Rainbows can't be scheduled — only anticipated. Sun low behind you plus rain ahead equals look up: weather apps show the rain-then-clear pattern, and the Landscape style readies the scene. The habit is the class: every time rain falls with sun on your back, check the sky. The rainbow finds the prepared.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/320",
+            "aperture": "f/8"
+          },
+          "practice_brief": "The habit drill, written: your rainbow checklist — sun behind you, rain ahead, polarizer off, −1 EV, subject under the arc — taped to the camera bag. Then the commitment: for one week, every time rain falls with sun on your back, look up and shoot what's there. Load the Landscape style for the scene; the arc hangs it in the frame."
+        }
+      ]
+    },
+    {
+      "id": "northern-lights",
+      "category": "Specialized",
+      "title": "Northern Lights",
+      "cover_emoji": "🌌",
+      "tagline": "The hunt: forecast, freeze, and foreground",
+      "description": "Four lessons on the aurora hunt: the forecast deal (latitude, Kp index, apps), the all-manual camera setup, exposing a light that dances, and foregrounds that turn a weather event into a photograph — with cold-weather honesty about batteries and patience. Certified night-photography skills from the Advanced class assumed.",
+      "level": "Intermediate",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "nl-1",
+          "title": "The aurora deal: latitude, Kp, and apps",
+          "duration_min": 7,
+          "summary": "The aurora is forecast, not scheduled: high latitude, dark skies far from city lights, clear weather, and geomagnetic activity (the Kp index) must all agree. Apps predict hours ahead — plan a window of nights, not a night. Manage expectations honestly: the hunt is the reward, the lights are the bonus.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "3200",
+            "shutter_speed": "1/8",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "The hunt-plan drill, written: location (dark — away from city glow), date window, backup nights, the forecast apps you'll check, and the bail-out criteria. Load the Astrophotography style — its wide-open, high-ISO recipe is the aurora's starting point. The plan is the lesson: the lights refuse schedules."
+        },
+        {
+          "id": "nl-2",
+          "title": "The camera setup: manual everything",
+          "duration_min": 7,
+          "summary": "Aurora setup is manual everything: focus to infinity on a star or distant light with live view magnification, aperture at its widest (f/1.4 to f/4), ISO 1600 as the starting point, RAW, tripod locked, delayed shutter. White balance set around 3500K keeps the greens natural. Flash does nothing at aurora distances — leave it off — and turn image stabilization off on the locked tripod, where it can hunt and soften frames. On a phone: night mode, ISO 400–1600, and the steadiest surface you can find.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "3200",
+            "shutter_speed": "1/8",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Setup drill in the simulator: manual focus imagined on infinity, then the exposure walk — widest aperture, ISO 1600, and shutter from 15s down to 2s. Watch the star smear begin as seconds stretch: the shutter ceiling is where the curtain's shape survives. WB around 3500K keeps the greens honest — in the app, dial white balance to the kelvin setting and see the shift. Phone shooters: night mode on, phone braced or tripod-mounted, ISO 400–1600 — then hold still and let the stack work."
+        },
+        {
+          "id": "nl-3",
+          "title": "Exposing the dance",
+          "duration_min": 7,
+          "summary": "The working card starts at ISO 1600, widest aperture (f/2.8 or lower where the glass allows), and 2.5 to 6 seconds to gather the lights without blurring their structure — then adjust: brighter dancing curtains drop the ISO toward 800; faint glows stretch everything. The histogram rule holds in the cold — pull the data off the left wall without clipping the brightest green. Then the pro loop: experiment with varying settings, review every frame, and adjust — the aurora changes faster than any fixed recipe.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "3200",
+            "shutter_speed": "1/4",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "The card drill: start at ISO 1600, widest aperture, 4 seconds — then experiment. Bright dancing curtains: drop ISO toward 800 and shorten toward 2.5s. Faint glows: raise ISO toward 3200 and stretch toward 6s. Review every frame and adjust one variable at a time — in the simulator: walk ISO and shutter at your aperture until the shape clears the left wall without clipping. The loop is the lesson: shoot, review, adjust, repeat."
+        },
+        {
+          "id": "nl-4",
+          "title": "Foregrounds: the aurora needs a subject",
+          "duration_min": 6,
+          "summary": "An aurora-only frame is a weather photo. The lights are the sky; the PHOTOGRAPH is the place — a cabin, trees, a frozen lake's reflection. Scout the foreground in daylight per the Advanced planning habit, so the night frame composes itself when the sky finally performs.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "3200",
+            "shutter_speed": "1/4",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Composition drill: three foreground choices for one sky — a cabin silhouette, treeline, and a still-lake reflection — scouted in daylight and marked. When the lights arrive, the frame is already composed: sky does the performing, foreground does the storytelling."
+        },
+        {
+          "id": "nl-5",
+          "title": "Cold, batteries, and the hunt",
+          "duration_min": 6,
+          "summary": "Cold kills batteries — spares live in an inside pocket, not the bag. No lens changes in the field; the sealed-bag return indoors defeats condensation. Practice the manual settings dance before the trip, check weather and aurora forecasts to choose the night, and commit multiple nights. The finish happens later in Lightroom — clarity, contrast, and color balance, restrained per the Intermediate editing lessons — because the hunt is the reward, and the finished frame is the prize.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "3200",
+            "shutter_speed": "1/4",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "The pre-trip drill, written: your cold-night kit — spare batteries in the inside pocket, no lens changes outside, bag-sealed return indoors, hand warmers for the tripod's joints. Then the practice session: rehearse the manual settings dance at home in the dark until you can do it without a light. After the hunt: a restrained Lightroom pass — clarity, contrast, color balance — and the commitment stands: a multi-night window, forecasts checked, foregrounds scouted in daylight. The aurora finds the prepared."
+        }
+      ]
+    },
+    {
+      "id": "free-exposure-triangle",
+      "category": "Fundamentals",
+      "title": "Mastering the Exposure Triangle",
+      "cover_emoji": "🎛️",
+      "tagline": "Read the subject, pick the priority, blend the triangle",
+      "description": "The class every photographer wishes they'd had first. Seven short lessons build exposure from the ground up: what exposure actually is, the three settings that control it, and the priority-first habit professionals use — identify the subject first, choose the one non-negotiable setting, and blend the other two around it. Every lesson ends in the live simulator so you feel each trade instead of memorizing it.",
+      "level": "Beginner",
+      "price": "free",
+      "lessons": [
+        {
+          "id": "et-1",
+          "title": "What is exposure?",
+          "duration_min": 5,
+          "summary": "Exposure is the total amount of light your sensor records while the shutter is open. Too little and shadows turn muddy, then black; too much and highlights wash out to white with no texture. The whole game is landing the light between those walls — and everything else in this course is just three dials that control that one number.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/125",
+            "aperture": "f/8"
+          },
+          "practice_brief": "Tap exposure compensation +1 EV, then −1 EV, and watch the histogram slide toward each wall. Clipping at the edges means detail is gone forever. Want to go deeper? Click the histogram itself for the guided tour."
+        },
+        {
+          "id": "et-2",
+          "title": "Meet the three settings",
+          "duration_min": 6,
+          "summary": "Three dials, three ways to control the same light. Shutter speed sets how LONG light is collected — a time door. Aperture sets how WIDE the light funnel opens — a size door. ISO sets how SENSITIVE the sensor is to whatever it collects. Each one brightens or darkens the photo, and each drags a side effect: shutter brings motion blur, aperture brings depth of field, ISO brings grain. Memorize the side effects — they, not brightness, decide which dial you reach for first.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/250",
+            "aperture": "f/8"
+          },
+          "practice_brief": "Brighten this photo three different ways: slow the shutter, open the aperture, raise the ISO. Same brightness each time — but watch what changes besides brightness. Name the side effect out loud; that habit is the whole course."
+        },
+        {
+          "id": "et-3",
+          "title": "Blend them: three dials, one brightness",
+          "duration_min": 6,
+          "summary": "Each full stop doubles or halves the light. Open the aperture one stop and you can shoot the shutter twice as fast at the same brightness — the light you gave up on one dial, you take back on another. That swapping is the triangle: brightness stays constant while you trade side effects. Master the swap and no scene can trap you.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/30",
+            "aperture": "f/16"
+          },
+          "practice_brief": "You start at f/16 and 1/30 — deep depth of field but handheld shake territory. Open two stops to f/8 (light ×4) and speed the shutter two stops to 1/125 (light ÷4). Same brightness, no shake, thinner depth. You just blended the triangle."
+        },
+        {
+          "id": "et-4",
+          "title": "Pick your priority first",
+          "duration_min": 5,
+          "summary": "Exposure is three unknowns, so decide which ONE is non-negotiable before you touch anything. First identify what you are photographing — the subject picks the priority. A moving subject makes shutter speed the priority: choose it first and let the other two follow. A subject you want lifted from the background makes aperture the priority. Dim handheld light makes the shake floor the constraint and ISO fills the gap. One dial gets picked first; the other two are bookkeeping.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/30",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "This is a running dog at 1/30 — motion smear everywhere. Shutter is the priority, so snap it to 1/250 or faster FIRST. Only then fix the brightness with aperture, and let ISO absorb whatever is left."
+        },
+        {
+          "id": "et-5",
+          "title": "Shutter speed: a slice of time",
+          "duration_min": 6,
+          "summary": "Every photo of a moving subject is a slice of time. The faster the subject moves, the thinner the slice you need to stop the action and capture the moment: 1/1000 freezes a bird in flight, 1/250 holds a runner, 1/60 captures a stroll. Below about 1/60 your own hands join the motion — that is the shake floor, and image stabilization buys you roughly four stops below it. Want blur on purpose, like silk waterfalls or light trails? Take a thick slice.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/30",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Walk the shutter from 1/30 up to 1/1000 and watch the motion smear shrink with every step — you are thinning the slice of time. Find the stop where your subject would freeze, then notice what the darkening did and how you would pay it back."
+        },
+        {
+          "id": "et-6",
+          "title": "Aperture: the depth dial",
+          "duration_min": 7,
+          "summary": "Aperture does two jobs at once. The light job: how wide the funnel opens. The story job: depth of field — the zone of sharpness around your focus point. Change the aperture and you move that zone: wide open gives a thin zone, so eyes are sharp while the background melts away; stopped down gives a deep zone, sharp from foreground to horizon. Here is the trap beginners miss: perfect focus does not mean sharp — a subject outside the depth of field lands soft no matter how precisely you focused. The focus point picks WHERE the zone sits; aperture picks how THICK it is. And the numbering runs backwards: f-stops count how far the aperture is CLOSED, not how big the hole is — f/2 is barely closed (big hole, lots of light, fast), f/16 is nearly shut (a pinhole). That is why the smaller f-number lets more light in, faster.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/125",
+            "aperture": "f/16"
+          },
+          "practice_brief": "Step the aperture from f/16 to the widest stop and watch two things move together: background blur grows AND the image brightens. Now pay the light back with the shutter and watch brightness return while the blur stays — that is the depth dial working separately from exposure."
+        },
+        {
+          "id": "et-7",
+          "title": "ISO: sensitivity, then and now",
+          "duration_min": 5,
+          "summary": "ISO is how sensitive to light your camera is set. In the film days that sensitivity lived in the chemistry of the film itself — you chose it when you bought the roll, and the whole roll lived with the decision. Digital flipped it: each frame gets its own choice, made by amplifying the sensor's signal. The cost of amplification is grain. So treat ISO as the flex knob: lock your priority dial and your story dial first, then let ISO absorb whatever light is left — keeping it as low as the scene allows.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "6400",
+            "shutter_speed": "1/125",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Start at ISO 6400 and step down toward 100, paying the brightness back with shutter or aperture as you go. Watch the grain fade at every step — that ladder is your camera's real noise budget. Finish by clicking the histogram to see how the whole session reshaped it."
+        }
+      ]
+    },
+    {
+      "id": "intro-digital-photography",
+      "category": "Fundamentals",
+      "title": "Introduction to Digital Photography",
+      "cover_emoji": "📷",
+      "tagline": "Exposure, composition and lighting — the foundations",
+      "description": "The complete starting point: what exposure really is, how to compose a frame that holds attention, and how to see light like a photographer. Every lesson ends with a hands-on drill in the simulator.",
+      "level": "Beginner",
+      "price": "free",
+      "lessons": [
+        {
+          "id": "idp-1",
+          "title": "What exposure really means",
+          "duration_min": 7,
+          "summary": "Exposure is how much light hits the sensor — controlled by the triangle of aperture, shutter speed and ISO. This lesson builds the mental model: three knobs, one brightness, three different side effects.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/125",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Start balanced. Now slow the shutter one stop and watch the preview brighten — then raise ISO one stop to bring it back. Same brightness, different side effects. That's the whole triangle."
+        },
+        {
+          "id": "idp-2",
+          "title": "Composition: giving the eye a path",
+          "duration_min": 8,
+          "summary": "Rule of thirds, leading lines, clean edges and subject separation. Composition is arranging the frame so the viewer looks where you want — here's the vocabulary and the drills.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Framing is yours to make — but notice how the depth-of-field blur (open the aperture wider) can isolate a subject and clean a cluttered background for you."
+        },
+        {
+          "id": "idp-3",
+          "title": "Seeing light: direction, quality, color",
+          "duration_min": 8,
+          "summary": "Hard vs soft light, front vs side vs back lighting, and the color of different light sources. The subject of every photo is really the light falling on it.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/60",
+            "aperture": "f/4.0"
+          },
+          "practice_brief": "Indoor bulbs are orange and dim — this preset mimics that struggle. Try the Tungsten white balance preset and watch the cast vanish."
+        },
+        {
+          "id": "idp-4",
+          "title": "Holding and moving the camera",
+          "duration_min": 5,
+          "summary": "Stance, elbows, breathing and the shutter press — plus when to raise ISO instead of dropping below your handheld shutter floor.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "800",
+            "shutter_speed": "1/15",
+            "aperture": "f/4.0"
+          },
+          "practice_brief": "1/15s handheld is asking for blur. Step the shutter up until the smear disappears — that's your personal handheld floor, and it's why ISO exists."
+        }
+      ]
+    },
+    {
+      "id": "free-motion-and-blur",
+      "category": "Fundamentals",
+      "title": "Motion, Blur & Freeze",
+      "cover_emoji": "🏃",
+      "tagline": "Make blur a choice, not an accident",
+      "description": "Shutter speed decides whether motion is frozen, hinted, or smeared into streaks. Two lessons: freezing action cleanly, then using slow shutters deliberately — including the pan that pros use.",
+      "level": "Beginner",
+      "price": "free",
+      "lessons": [
+        {
+          "id": "mb-1",
+          "title": "Where freeze ends",
+          "duration_min": 6,
+          "summary": "Every subject has a shutter threshold where blur begins. Find yours with the smear simulator, then keep a safety margin for the ones that matter.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "800",
+            "shutter_speed": "1/60",
+            "aperture": "f/4.0"
+          },
+          "practice_brief": "Walk the shutter from 1/60 down to 1\" and back. Notice the smear kicks in below about 1/60 — that's the handheld shake floor, and it's also the motion line for walking subjects."
+        },
+        {
+          "id": "mb-2",
+          "title": "Deliberate blur: the pan",
+          "duration_min": 7,
+          "summary": "Panning — moving the camera with the subject — keeps the subject readable while the world streaks. It's a wrist skill, and this lesson drills the timing.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/15",
+            "aperture": "f/11"
+          },
+          "practice_brief": "1/15s is pan territory. In the field: track the subject through the shot and keep moving after the shutter fires. Expect 1 keeper in 20 at first — it's a wrist skill."
+        }
+      ]
+    },
+    {
+      "id": "photography-masterclass",
+      "category": "Fundamentals",
+      "title": "Photography Masterclass",
+      "cover_emoji": "🎓",
+      "tagline": "Basic to advanced — the complete journey",
+      "description": "A comprehensive course that includes both basic and advanced techniques: mastering light in every condition, advanced composition, color theory, and the workflows that tie it all together. The graduation course after the fundamentals.",
+      "level": "Beginner → Advanced",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "pm-1",
+          "difficulty": "Intermediate",
+          "title": "Advanced exposure: histograms and ETTR",
+          "duration_min": 9,
+          "summary": "Reading the histogram like a pro, exposing to the right (ETTR) for maximum quality, and when to deliberately break the rules.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/250",
+            "aperture": "f/8.0",
+            "exposure_comp": 0.7
+          },
+          "practice_brief": "Watch the histogram as you push exposure comp up — the goal is riding the right edge without spilling over. That's ETTR: maximum data, minimum noise."
+        },
+        {
+          "id": "pm-2",
+          "difficulty": "Intermediate",
+          "title": "Light mastery: golden hour to blue hour",
+          "duration_min": 10,
+          "summary": "Why photographers chase sunrise and sunset, how to expose when the light is dying, and white balance as a creative tool rather than a correctness chore.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/60",
+            "aperture": "f/4.0"
+          },
+          "practice_brief": "Golden hour light is warm and low. Try WB Shade on a daylight scene — the deliberate warmth is a style choice, not an error."
+        },
+        {
+          "id": "pm-3",
+          "difficulty": "Beginner",
+          "title": "Composition II: breaking the grid",
+          "duration_min": 9,
+          "summary": "Beyond thirds: frames within frames, negative space as a subject, reflection and symmetry, and knowing when center composition wins.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/125",
+            "aperture": "f/8.0"
+          },
+          "practice_brief": "f/8 keeps everything sharp — now the composition carries the whole frame. Rehearse three different arrangements of the same scene."
+        },
+        {
+          "id": "pm-4",
+          "difficulty": "Intermediate",
+          "title": "Color theory for photographers",
+          "duration_min": 8,
+          "summary": "Complementary and analogous color, using color contrast to guide the eye, and Picture Styles / Creative Looks as a starting palette.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/125",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Cycle the Picture Styles on one frame — Vivid vs Neutral vs Monochrome changes the story before any editing."
+        },
+        {
+          "id": "pm-5",
+          "difficulty": "Intermediate",
+          "title": "Focusing systems in depth",
+          "duration_min": 9,
+          "summary": "AF modes, AF-area choices, back-button focus and trap focusing — take full manual control of where and when the camera focuses.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/500",
+            "aperture": "f/4.0"
+          },
+          "practice_brief": "Switch to AF-C and imagine tracking a runner: continuous focus plus a fast shutter is the sports combo. The Focus point dot shows where the sharp zone sits."
+        },
+        {
+          "id": "pm-6",
+          "difficulty": "Advanced",
+          "title": "The photographer's workflow",
+          "duration_min": 8,
+          "summary": "From pre-visualization to culling, editing and delivery — how pros move from idea to finished image without drowning in files.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/125",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Recreate your best-ever shot from memory using only the simulator — settings, framing intent, light. If you can rebuild it, you understood it."
+        }
+      ]
+    },
+    {
+      "id": "portrait-course",
+      "category": "Genre-specific",
+      "title": "Portrait Photography",
+      "cover_emoji": "🧑",
+      "tagline": "Light, connection and flattering technique",
+      "description": "Techniques for capturing compelling portraits: shaping light on a face, directing people naturally, choosing backgrounds that flatter, and the settings that keep eyes sharp.",
+      "level": "Beginner",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "pc-1",
+          "title": "Flattering light: window, shade and golden hour",
+          "duration_min": 8,
+          "summary": "Soft light flatters skin; hard light sculpts it. Where to place your subject relative to a window or the sun, and why overcast is a portrait photographer's friend.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/200",
+            "aperture": "f/2.0"
+          },
+          "practice_brief": "Portrait starting point: wide open at f/2, 1/200s. Watch the background melt — then drag the focus dot onto the face to see the sharp zone you must protect."
+        },
+        {
+          "id": "pc-2",
+          "title": "The eyes have it: focus and connection",
+          "duration_min": 7,
+          "summary": "Single-point AF on the near eye, aperture choices for one person vs groups, and how eye contact changes the whole image.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/200",
+            "aperture": "f/2.0"
+          },
+          "practice_brief": "f/2 on a portrait lens is razor-thin. Open the aperture stepper wider and watch the focus zone shrink — the eyes survive, the ears don't."
+        },
+        {
+          "id": "pc-3",
+          "title": "Backgrounds that flatter",
+          "duration_min": 7,
+          "summary": "Distance, tone and clutter: how to choose and control what's behind your subject, in camera, before you shoot.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/250",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Same subject, messy background? Wider aperture plus more subject-to-background distance is the recipe — the simulator shows the blur difference instantly."
+        },
+        {
+          "id": "pc-4",
+          "title": "Directing people who hate photos",
+          "duration_min": 8,
+          "summary": "Prompts instead of poses, movement exercises, shooting during the in-between moments, and camera confidence that transfers to the subject.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/320",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Candid frames need faster shutters for laughter-in-motion: 1/320s and burst mode. The best expression often lives between the poses."
+        }
+      ]
+    },
+    {
+      "id": "street-course",
+      "category": "Genre-specific",
+      "title": "Street Photography",
+      "cover_emoji": "🏙️",
+      "tagline": "Candid moments in public spaces",
+      "description": "How to photograph people and scenes in public spaces: pre-setting your camera, reading light in the city, working a scene patiently, and the ethics of candid photography.",
+      "level": "Beginner",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "sc-1",
+          "title": "Pre-set and wait: the street method",
+          "duration_min": 8,
+          "summary": "Set exposure for the light, pre-focus a zone, and let the scene come to you. The street classic — camera ready before the moment exists.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/250",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "f/5.6 at 3m gives a deep-enough zone for walking subjects. Load it, then practice being ready — the drill is patience, not settings."
+        },
+        {
+          "id": "sc-2",
+          "title": "City light: reflections, shadows and rain",
+          "duration_min": 8,
+          "summary": "Urban light is dramatic: hard sun through buildings, glowing shop signs, wet pavement mirrors. Learn to hunt light, not subjects.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "800",
+            "shutter_speed": "1/500",
+            "aperture": "f/4.0"
+          },
+          "practice_brief": "Shadows and highlights are the composition. Expose for the bright lane and let the rest go dark — underexposing on purpose is a street superpower."
+        },
+        {
+          "id": "sc-3",
+          "title": "Ethics, nerve and the candid frame",
+          "duration_min": 7,
+          "summary": "When to raise the camera, how to handle being noticed, and the respect that keeps street photography welcome in public spaces.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "1600",
+            "shutter_speed": "1/125",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Evening streets push ISO up — this preset accepts the grain to keep a safe shutter. Grain is the honest cost of being there."
+        }
+      ]
+    },
+    {
+      "id": "fine-art-course",
+      "category": "Genre-specific",
+      "title": "Fine Art Photography",
+      "cover_emoji": "🎨",
+      "tagline": "Storytelling and meaningful images",
+      "description": "Emphasizes storytelling and creating meaningful images: developing a personal vision, using long exposure and minimalism deliberately, and building a body of work that says something.",
+      "level": "Intermediate",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "fa-1",
+          "title": "Vision before settings",
+          "duration_min": 8,
+          "summary": "What do you want the viewer to feel? Turning an emotion into exposure, tone and framing choices — 'wrong' settings on purpose.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "2\"",
+            "aperture": "f/11",
+            "exposure_comp": -0.3
+          },
+          "practice_brief": "The long exposure turns anything moving into smoke — motion becomes the story. Darkness is a mood, not a mistake."
+        },
+        {
+          "id": "fa-2",
+          "title": "Minimalism: subject, space, silence",
+          "duration_min": 7,
+          "summary": "Removing until only meaning remains. Negative space, isolation, and the discipline of leaving things out.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/500",
+            "aperture": "f/8.0"
+          },
+          "practice_brief": "Sharp subject, vast emptiness. Frame a small subject with huge negative space using the composition you imagined — the settings are deliberately boring."
+        },
+        {
+          "id": "fa-3",
+          "title": "Building a series",
+          "duration_min": 8,
+          "summary": "One image is a moment; twelve images are a statement. Consistency in tone, treatment and subject — and sequencing that builds meaning.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/125",
+            "aperture": "f/8.0"
+          },
+          "practice_brief": "Series work demands repeatable settings. Lock this recipe, then go make variations — consistency is the craft here."
+        }
+      ]
+    },
+    {
+      "id": "night-celestial-course",
+      "category": "Genre-specific",
+      "title": "Night & Celestial Photography",
+      "cover_emoji": "🌙",
+      "tagline": "Stars, cityscapes and long exposures after dark",
+      "description": "The full night class: tripods, the 500 rule, star fields, cityscapes and light pollution. Five lessons take you from your first blurry attempt to pin-point stars and glowing skylines.",
+      "level": "Intermediate",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "nc-1",
+          "title": "Why night is a tripod problem",
+          "duration_min": 6,
+          "summary": "Night exposures need seconds, not fractions. What changes when the shutter is open for 10s: technique, stability, and how you think about ISO.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "1600",
+            "shutter_speed": "8\"",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Load the night starting point. Try handheld-style shutters (1/30) and watch the underexposure — then commit to the 8s exposure and see where the light comes from."
+        },
+        {
+          "id": "nc-2",
+          "title": "The 500 rule",
+          "duration_min": 7,
+          "summary": "Stars smear because the Earth turns. The 500 rule gives the longest shutter that keeps stars as points for your focal length — here's the math made visual.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "3200",
+            "shutter_speed": "15\"",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "At 24mm your limit is about 20s. Compare 10s vs 20s vs 30s exposures and watch brightness climb while trailing threatens — that trade is the whole lesson."
+        },
+        {
+          "id": "nc-3",
+          "title": "Cityscapes: tame the lights",
+          "duration_min": 8,
+          "summary": "City lights are your subject and your hazard. Exposure strategy for skylines that glow without clipping, plus white balance for mixed sodium/LED light.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "4\"",
+            "aperture": "f/8.0"
+          },
+          "practice_brief": "f/8 at 4s keeps buildings crisp while lights accumulate. Watch the histogram's right edge as you lengthen the shutter — stop before it stacks against the wall."
+        },
+        {
+          "id": "nc-4",
+          "title": "Noise strategy after dark",
+          "duration_min": 6,
+          "summary": "High ISO is unavoidable at night — the skill is knowing how far to push and how to recover. ISO invariants, exposure-to-noise ratio, and when to accept grain.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "6400",
+            "shutter_speed": "2\"",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Same brightness, two routes: ISO 6400 at 2\" versus ISO 1600 at 8\". Compare the grain — that difference is why tripods exist."
+        },
+        {
+          "id": "nc-5",
+          "title": "Field checklist & drills",
+          "duration_min": 5,
+          "summary": "The pre-dark checklist: batteries, focus at infinity, live histogram habits — and the four drills from this class turned into a repeatable practice plan.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "1600",
+            "shutter_speed": "8\"",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Run the full night starting recipe, then verify each leg of the triangle against the checklist: aperture wide, shutter at the rule, ISO at your tested ceiling."
+        }
+      ]
+    },
+    {
+      "id": "commercial-photography",
+      "category": "Advanced",
+      "title": "Commercial Photography",
+      "cover_emoji": "💼",
+      "tagline": "Advertising, product and marketing imagery",
+      "description": "Covers photography for advertising and marketing purposes: product shots on white, controlled studio lighting, working to a brief, and the precision commercial clients expect.",
+      "level": "Advanced",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "cm-1",
+          "title": "Product on white: the commercial baseline",
+          "duration_min": 9,
+          "summary": "Even light, deep depth of field, exact exposure — product work is precision. Setting up a basic two-light white-background shot with any camera.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/125",
+            "aperture": "f/8.0"
+          },
+          "practice_brief": "Commercial baseline: f/8 front-to-back sharpness at base ISO. Nothing artistic here — consistency IS the product."
+        },
+        {
+          "id": "cm-2",
+          "title": "Working to a brief",
+          "duration_min": 8,
+          "summary": "Clients speak in adjectives ('clean', 'premium', 'bold'). Translating vague words into light, angle and composition decisions — and shooting for the edit.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/160",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Shoot the same product three ways — clean, premium, bold — by changing angle and light, not just adjectives. The simulator shows the exposure differences."
+        },
+        {
+          "id": "cm-3",
+          "title": "Lighting for advertising looks",
+          "duration_min": 9,
+          "summary": "Soft boxes, gradients, rim light and reflections: the lighting patterns behind premium-looking commercial images, scaled down to a desk setup.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/200",
+            "aperture": "f/11"
+          },
+          "practice_brief": "f/11 plus controlled light: every edge defined, every highlight intentional. This is where manual everything stops being optional."
+        },
+        {
+          "id": "cp-4",
+          "title": "E-commerce volume: consistency at scale",
+          "duration_min": 7,
+          "summary": "Online stores need fifty products that look like ONE store: identical light, angle, and color across every frame. Build a repeatable set — locked tripod, fixed lights, a jig for placement — and shoot products like an assembly line, editing them to match. Consistency is the deliverable.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/125",
+            "aperture": "f/8"
+          },
+          "practice_brief": "Volume drill: shoot five products of different sizes and colors on one locked set — identical framing, light, and exposure per product. Then compare the set: every product should sit at the same scale and color truth. The Commercial style's color-honesty priorities are the judge."
+        }
+      ]
+    },
+    {
+      "id": "post-processing-course",
+      "category": "Advanced",
+      "title": "Post-Processing Techniques",
+      "cover_emoji": "💻",
+      "tagline": "Lightroom, Photoshop and the digital darkroom",
+      "description": "Focuses on editing photos using software like Photoshop and Lightroom: RAW workflow, exposure and color grading, retouching, and building an edit that serves the image instead of decorating it.",
+      "level": "Intermediate",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "pp-1",
+          "title": "RAW workflow: why shoot RAW",
+          "duration_min": 9,
+          "summary": "What a RAW file actually is, why it survives edits JPEGs can't, and the import → cull → develop → export loop in Lightroom.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_brief": "Editing starts in camera: shoot RAW (check your camera's menu) and this lesson's recovery tricks become possible. The simulator's histogram is your preview of what RAW can fix."
+        },
+        {
+          "id": "pp-2",
+          "title": "Exposure and color grading in Lightroom",
+          "duration_min": 10,
+          "summary": "The develop panel in order: exposure → contrast → white balance → HSL color → sharpening. A repeatable grading recipe that works on any photo.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_brief": "Practice the judgment here: analyze a photo's histogram in the app first — what needs lifting, what needs taming — then do it in Lightroom. Diagnosis before sliders."
+        },
+        {
+          "id": "pp-3",
+          "title": "Retouching in Photoshop: less is more",
+          "duration_min": 10,
+          "summary": "Dodge and burn, cleanup, local adjustments with masks — the Photoshop layer workflow that improves images invisibly instead of loudly.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_brief": "Great retouching is invisible. Compare the simulated shot with the Original toggle — the goal in Photoshop is differences nobody notices, only feels."
+        }
+      ]
+    },
+    {
+      "id": "nikon-school-course",
+      "category": "Specialized",
+      "title": "Nikon School Online",
+      "cover_emoji": "🔴",
+      "tagline": "Courses tailored for Nikon camera users",
+      "description": "Courses tailored for Nikon camera users: Z-system setup, Picture Controls, Nikon's focusing system and the SnapBridge workflow — modeled on Nikon School's curriculum so Z-body owners get body-specific teaching.",
+      "level": "Beginner → Intermediate",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "nk-1",
+          "difficulty": "Beginner",
+          "title": "Setting up a Nikon Z body right",
+          "duration_min": 8,
+          "summary": "The menus that matter on a Z50/Z6/Z8: user modes, back-button AF setup, and the i-menu customization that makes the camera faster for you.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/125",
+            "aperture": "f/4.0"
+          },
+          "practice_brief": "Pick your Nikon Z body in the selector and follow along — the toolbar mirrors the real controls, dials and all."
+        },
+        {
+          "id": "nk-2",
+          "difficulty": "Beginner",
+          "title": "Picture Controls deep dive",
+          "duration_min": 8,
+          "summary": "Standard, Neutral, Vivid, Flat and Monochrome in practice: what each does to skin, skies and contrast, and which to shoot for editing later.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/125",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Cycle the Picture Controls on one frame and watch the mood change — Flat for editing, Vivid for impact, Monochrome for form."
+        },
+        {
+          "id": "nk-3",
+          "difficulty": "Intermediate",
+          "title": "Nikon AF system mastery",
+          "duration_min": 9,
+          "summary": "AF-S vs AF-C vs AF-A, 3D-tracking, dynamic area vs single point — Nikon's focusing vocabulary explained through practical scenarios.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/500",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "AF-C at 1/500s is the Nikon action recipe. Combine it with the Focus point dot to rehearse keeping the sharp zone on your subject."
+        }
+      ],
+      "hidden": true
+    },
+    {
+      "id": "online-workshops-course",
+      "category": "Specialized",
+      "title": "Online Workshops",
+      "cover_emoji": "🌐",
+      "tagline": "Focused workshops on lighting and composition",
+      "description": "Various platforms provide workshops on specific topics, such as lighting or composition. This course is the launchpad: two complete workshop-style sessions here, plus guidance for choosing external workshops that match your gaps.",
+      "level": "Beginner → Advanced",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "ws-1",
+          "difficulty": "Intermediate",
+          "title": "Workshop: lighting on location",
+          "duration_min": 12,
+          "summary": "A full location-lighting session: reading available light, adding one source, and balancing flash with ambient — the workshop format of watch-then-do-then-review.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/60",
+            "aperture": "f/4.0"
+          },
+          "practice_brief": "Ambient-first thinking: set the exposure for the room (this preset), then imagine the flash adding a clean layer on the subject. Shutter controls the room, aperture/flash controls the subject."
+        },
+        {
+          "id": "ws-2",
+          "difficulty": "Beginner",
+          "title": "Workshop: composition critique session",
+          "duration_min": 12,
+          "summary": "Live-critique format: real images reviewed for framing, timing and intent — then re-shot. The fastest learning loop in photography.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/125",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Bring your own image to the critique: analyze it in the app first (score, issues, composition notes) — then re-shoot with one deliberate change."
+        },
+        {
+          "id": "ws-3",
+          "difficulty": "Beginner",
+          "title": "Choosing your next workshop",
+          "duration_min": 6,
+          "summary": "How to audit your own weaknesses (histogram? focus? fear of strangers?) and pick external workshops that fix actual gaps instead of repeating strengths.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "practice_brief": "Use the Progress screen: your weakest recurring issue across saved sessions is the workshop topic to hunt for next."
+        }
+      ],
+      "hidden": true
+    },
+    {
+      "id": "wedding-event-playbook",
+      "category": "Genre-specific",
+      "title": "Wedding & Event Playbook",
+      "cover_emoji": "🥂",
+      "tagline": "No second chances — the complete event coverage playbook",
+      "description": "The most demanding genre: one pass, unrepeatable moments, and a client whose day depends on you. Six lessons cover the planning, the ceremony, the reception, family formals, non-wedding events, and the business of event work — every drill built on the Intermediate skills with the event and wedding style recipes loaded.",
+      "level": "Intermediate",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "wp-1",
+          "title": "The wedding day plan",
+          "duration_min": 7,
+          "summary": "Event coverage is won in the plan: a timeline built with the couple, a shot list that includes the must-haves nobody may miss, family groupings written down, and a gear plan that assumes no second chances. Scout the venue light beforehand and pre-decide the contingency for weather and schedule slips.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "800",
+            "shutter_speed": "1/250",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Draft a full wedding-day plan for a fictional morning ceremony: timeline, twelve-line shot list, family groupings, and two contingencies. Load the Wedding style to see the recipe the coach will judge your delivery against, and use the simulator to pre-test your three riskiest frames — the backlit altar, the dim hallway, the fast first-dance."
+        },
+        {
+          "id": "wp-2",
+          "title": "Ceremony coverage: quiet cameras, loud moments",
+          "duration_min": 7,
+          "summary": "The ceremony is the unrepeatable core: backlight, movement, emotion, and a venue that forbids disruption. Pre-position for the light, shoot silent, let ISO climb rather than miss the moment, and compose the vows tight — the faces carry the day.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "3200",
+            "shutter_speed": "1/250",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Simulate the altar problem: a backlit subject in dim light. Exposure comp −1 to protect the dress, ISO to 3200, shutter 1/250 — watch the histogram guide show the trade you'll accept. Then walk the focus dot onto the eyes: the vows are faces, and the near eye rules."
+        },
+        {
+          "id": "wp-3",
+          "title": "Reception: flash, floors and candid energy",
+          "duration_min": 7,
+          "summary": "Receptions are dark, fast, and joyful: off-camera or bounced flash for the room, slower shutters for dance-floor energy, and candid frames between the scheduled moments. The first dance is choreographed — everything around it isn't, and that's where the album lives.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "1600",
+            "shutter_speed": "1/60",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "First-dance drill: 1/60 to let the room glow while flash holds the couple — drag-the-shutter technique, watched in the simulator's motion smear. Then the candids drill: walk the shutter from 1/60 to 1/250 and decide which version tells the dance floor's story."
+        },
+        {
+          "id": "wp-4",
+          "title": "Family formals: list discipline and kind speed",
+          "duration_min": 6,
+          "summary": "Formals are logistics: a written grouping list, a spokesperson who knows the families, and a photographer who moves groups fast and kindly. Eight groupings in twenty minutes is normal — the list makes it possible, the kindness makes it pleasant.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/160",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Write the eight-grouping list (starting from the couple outward), then simulate each at f/5.6 — depth enough for two rows of faces. The drill is the discipline: announce, arrange, shoot, release — and check the LIST, not the LCD, between groups."
+        },
+        {
+          "id": "wp-5",
+          "title": "Events beyond weddings",
+          "duration_min": 6,
+          "summary": "Corporate functions, parties, and launches share the wedding's DNA with different pressure: consistency over artistry. The brief defines the deliverables, the shot list is branding-adjacent, and the same correct exposure must repeat scene after scene — the Intermediate event drills at professional tempo.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "1600",
+            "shutter_speed": "1/125",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Consistency drill: photograph three different 'scenes' (window light, dim corner, mixed lighting) and hold the same color and exposure language across all three — the event style's priorities, applied as a delivery standard rather than a creative choice."
+        },
+        {
+          "id": "wp-6",
+          "title": "The business of events",
+          "duration_min": 7,
+          "summary": "Event work is a business: packages built around coverage hours and deliverable counts, turnaround promises you can keep, second-shooter economics, and the referral ask at delivery — the moment of maximum goodwill. The Pro class's estimate and delivery lessons, applied to the genre that needs them most.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/125",
+            "aperture": "f/4"
+          },
+          "practice_brief": "Build two event packages from the Pro pricing lesson — coverage hours, deliverable counts, turnaround — and write the delivery-email template including the referral ask. Then run the gallery workflow end to end on any event set you have: import, trim, select, deliver."
+        }
+      ]
+    },
+    {
+      "id": "wildlife-playbook",
+      "category": "Genre-specific",
+      "title": "Wildlife Playbook",
+      "cover_emoji": "🦅",
+      "tagline": "Patience, reach, and ethics — photographing animals on their terms",
+      "description": "Five lessons on the highest-patience genre: fieldcraft and ethics first, then reach and support, the shutter-priority settings that survive distance, composition at eye level, and planning shoots around habitats and seasons. The Wildlife style's priority order — shutter first, patience always — drives every drill.",
+      "level": "Advanced",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "wl-1",
+          "title": "Fieldcraft: distance, patience, ethics",
+          "duration_min": 7,
+          "summary": "Wildlife photography is won before the shutter: learn the animal's patterns, approach downwind and slowly, and let behavior happen. The welfare rule outranks every frame — no baiting, no flushing, no nest disturbance — and the best lens is often a pair of quiet feet and a morning.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "1600",
+            "shutter_speed": "1/1000",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Ethics drill, written: research one local species' behavior and write your minimum-distance rule and retreat signals. Then the field hour: one location, no shots for the first thirty minutes — just observation. The frames you make afterward will be closer than the ones you'd have chased."
+        },
+        {
+          "id": "wl-2",
+          "title": "Reach and support: long-lens craft",
+          "duration_min": 7,
+          "summary": "Long lenses magnify the subject and every vibration with it. Stabilization, monopod or tripod technique, shutter-speed floors scaled to focal length, and support discipline — brace, exhale, squeeze — are what make 400mm usable handheld at dawn.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "1600",
+            "shutter_speed": "1/1000",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Mount the longest lens you own and walk the shake study from the Intermediate motion lesson at focal-length-scaled speeds — then mount an IS lens and watch the floor drop. The simulator's motion smear shows exactly what your support level buys at 400mm."
+        },
+        {
+          "id": "wl-3",
+          "title": "Settings for action: the wildlife triangle",
+          "duration_min": 7,
+          "summary": "Wildlife runs on shutter priority: 1/1000 floor for active animals, continuous autofocus with a zone, and ISO allowed to climb — noise beats blur, always. Aperture stays near the lens's wide end for reach and separation. The Wildlife style encodes exactly this order.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "1600",
+            "shutter_speed": "1/1000",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Load the Wildlife style and read its recipe: the shutter floor, the ISO ceiling, the aperture target. Then the dog-or-bird drill: a moving subject at home, burst mode, continuous AF — count sharp frames, raise the shutter one stop, count again. The hit-rate change is the lesson."
+        },
+        {
+          "id": "wl-4",
+          "title": "Composition in the wild",
+          "duration_min": 6,
+          "summary": "Eye-level with the animal, space in the frame toward its movement, and behavior as the subject — feeding, interacting, alert. A sharp animal in a boring pose loses to a slightly-soft frame of real behavior. The background matters as much as the animal: one step sideways changes everything.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "800",
+            "shutter_speed": "1/640",
+            "aperture": "f/4"
+          },
+          "practice_brief": "Composition drill on a static substitute (a garden bird feeder or a pet): shoot eye-level rather than standing, leave frame-space in the direction of gaze, and make one behavior frame — feeding, grooming, playing. Three frames: space, level, behavior."
+        },
+        {
+          "id": "wl-5",
+          "title": "Habitats and seasons: planning the shot",
+          "duration_min": 6,
+          "summary": "Wildlife shoots are planned around migrations, seasons, and golden hours: research the species, the location, and the light, then commit sessions to the plan. The animal decides the moment; you decide to be there when it's likely.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "800",
+            "shutter_speed": "1/640",
+            "aperture": "f/4"
+          },
+          "practice_brief": "Write a one-page wildlife shoot plan: species, location, season, light window, approach route, and the behavior you're hoping for. Then execute one session against the plan and review honestly — what did the plan predict, and what did the animal teach you?"
+        }
+      ]
+    },
+    {
+      "id": "food-playbook",
+      "category": "Genre-specific",
+      "title": "Food Playbook",
+      "cover_emoji": "🍽️",
+      "tagline": "Make it look edible — light, styling, and color honesty",
+      "description": "Four lessons on the commercial-meets-craft genre: the food set and props, side light and diffusion, styling and hero angles, and the business of menus and restaurants — with the Food style's color-honesty rule driving every drill.",
+      "level": "Intermediate",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "fd-1",
+          "title": "The food set: surfaces, props, backdrops",
+          "duration_min": 6,
+          "summary": "Food photography is set dressing around a hero: dark or light surfaces set the mood, props support without stealing, and backdrops control the story. Build a small kit — two boards, three linens, basic plates — and every dish becomes shootable at home.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/60",
+            "aperture": "f/4"
+          },
+          "practice_brief": "Set drill: photograph the same dish on a dark surface and a light surface. Same dish, two stories — moody vs fresh. Load the Food style and note how its color-honesty priorities judge each version's cast."
+        },
+        {
+          "id": "fd-2",
+          "title": "Light for food: side, back, and diffusion",
+          "duration_min": 7,
+          "summary": "Window light from the side or behind makes food dimensional — shadows tell texture, steam and gloss show in back rim light. Diffuse hard sun through a sheet; bounce fill from the front with a white card. Front-on flash flattens; the Food style's side-light recipe exists because texture sells taste.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/60",
+            "aperture": "f/4"
+          },
+          "practice_brief": "Light drill: rotate the dish (or yourself) through front, side, and backlit positions with one window. Watch texture appear in the shadows at side light and gloss ignite at backlight. The Food style's recipe assumes this side-light default — see why."
+        },
+        {
+          "id": "fd-3",
+          "title": "Styling and hero angles",
+          "duration_min": 7,
+          "summary": "Three angles cover most food: 45 degrees for bowls and depth, overhead for flat lays and tables, straight-on for stacks and layers. Style for the hero bite — garnish placed, sauce poured fresh, imperfections wiped. Shoot the pour, the steam, the cut while they happen.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/60",
+            "aperture": "f/4"
+          },
+          "practice_brief": "Angle drill: the same plate at 45°, overhead, and straight-on — the food itself picks its angle (bowls want 45°, flat lays want overhead, stacks want straight-on). Then the action frame: the pour, the cut, the pull-apart — shot at the moment it happens, not after."
+        },
+        {
+          "id": "fd-4",
+          "title": "The food business: menus, restaurants, stock",
+          "duration_min": 6,
+          "summary": "Food clients buy consistency and color honesty: the menu photo must match the plate the customer receives. Workflow matters — restrained edits, honest color, repeatable setups — and restaurants, cafés and stock libraries are the recurring markets. The Pro estimate and delivery lessons apply directly.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "200",
+            "shutter_speed": "1/60",
+            "aperture": "f/4"
+          },
+          "practice_brief": "Business drill: build a small menu-shoot estimate with the Pro pricing structure — session, per-dish editing count, license for menu and social use. Then shoot five dishes of one menu with the same light and edit them to match: consistency is the deliverable the client is actually buying."
+        }
+      ]
+    },
+    {
+      "id": "pet-playbook",
+      "category": "Genre-specific",
+      "title": "Pet Playbook",
+      "cover_emoji": "🐾",
+      "tagline": "Wildlife rules at living-room distance",
+      "description": "Four lessons on the most unpredictable subjects: behavior and timing, shutter-first settings, owners and home contexts, and the pet photography business — sessions, shelters, and the products that come after.",
+      "level": "Beginner",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "pt-1",
+          "title": "Pet behavior: timing over technique",
+          "duration_min": 6,
+          "summary": "Pets invent motion: a nap becomes a sprint in half a second. Shoot at their level, watch for the pre-play signals, and photograph in bursts during the energy peaks. The expression is the photograph; everything else is support.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "800",
+            "shutter_speed": "1/500",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Level drill: photograph a pet from standing height, then from their eye level — the eye-level frame wins every time. Then the timing drill: burst mode through one play cycle, and find the frame where the expression peaks."
+        },
+        {
+          "id": "pt-2",
+          "title": "Settings: shutter first, eyes always",
+          "duration_min": 6,
+          "summary": "Wildlife settings at home: shutter 1/500+ for play, wide aperture for the lift off busy floors, ISO spent freely — noise cleans up, missed expressions don't. Focus discipline: the eyes carry the whole photograph.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "800",
+            "shutter_speed": "1/500",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Settings drill: photograph a pet at 1/250, 1/500, and 1/1000 during play — find the shutter where motion stops mattering. Then the eye rule: focus the eyes deliberately, enlarge, and compare with a nose-focused frame at the same aperture."
+        },
+        {
+          "id": "pt-3",
+          "title": "Owners and homes: context portraits",
+          "duration_min": 6,
+          "summary": "The best pet photographs include the relationship: the sofa, the window, the owner's hands. Homes are dim — the shake floor and ISO ceiling decide the approach, and busy backgrounds are tamed with aperture and angle, exactly as the Intermediate composition lesson teaches.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "1600",
+            "shutter_speed": "1/320",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Context drill: one pet frame with the owner in it — hands or full interaction — and one environmental frame showing the pet's place. Watch the background: aperture and angle are your cleanup crew, per the Intermediate composition lesson."
+        },
+        {
+          "id": "pt-4",
+          "title": "The pet business: sessions, shelters, products",
+          "duration_min": 6,
+          "summary": "Pet photography's markets: paid sessions with owners, shelter volunteering that builds skill and community goodwill, and product-adjacent work for pet brands. The Pro pricing and delivery lessons apply — packages built around the session, the owner's home, and the pet's patience.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Beginner",
+          "practice_preset": {
+            "iso": "800",
+            "shutter_speed": "1/500",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Business drill: build a pet-session package using the Pro pricing structure — session length, deliverable count, turnaround — and volunteer one shelter session. Shelters are the portfolio builder: every image has an owner-shaped audience in the adoption listing."
+        }
+      ]
+    },
+    {
+      "id": "sports-playbook",
+      "category": "Genre-specific",
+      "title": "Sports Playbook",
+      "cover_emoji": "⚽",
+      "tagline": "Anticipation, positions, and shutter discipline",
+      "description": "Four lessons on photographing athletes in action: access and positions, shutter and anticipation strategy, the indoor-light problem and ISO courage, and the business from leagues to parents.",
+      "level": "Advanced",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "sp-1",
+          "title": "Access and positions: where shooters stand",
+          "duration_min": 6,
+          "summary": "Sports photography starts with access: credentials, sidelines, and the positions that match the sport's geometry. Know where the action peaks — goals, finishes, turns — and pre-position there. The best sports frames come from the right spot and a prefocused camera.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "1600",
+            "shutter_speed": "1/1000",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Position drill: photograph any moving subject from three positions — front-on, side, and behind. Compare which position shows the effort (faces, strain) versus just motion. Then pick your next-shoot position based on where the emotion shows."
+        },
+        {
+          "id": "sp-2",
+          "title": "Shutter and anticipation: peak action",
+          "duration_min": 7,
+          "summary": "Peak action is anticipated, not reacted to: learn the sport's rhythm, prefocus on the spot where the moment will happen, and shoot through the play. 1/1000+ for most field sports, continuous autofocus with a zone, and burst discipline — the Intermediate motion lesson at game tempo.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "1600",
+            "shutter_speed": "1/1000",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Anticipation drill: pick a repeatable moment (a jump, a throw, a splash), prefocus on the spot, and shoot bursts through three repetitions. Review enlarged: which frame in each burst holds the peak? That timing sense — not the camera — is the skill."
+        },
+        {
+          "id": "sp-3",
+          "title": "Indoor sports: the light problem and ISO courage",
+          "duration_min": 7,
+          "summary": "Gymnasiums and rinks are dim caverns with fast movement: the hardest lighting in photography. The answer is courage — wide-aperture glass, ISO 6400 and beyond, and acceptance that noise beats blur. White balance against the room's lights and stay consistent across the set.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "6400",
+            "shutter_speed": "1/500",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "ISO courage drill in a dim room: shoot a moving subject at ISO 1600, 3200, 6400 at the shutter each requires — and compare enlarged. Find YOUR noise ceiling on this camera, then set it as the floor for indoor games. Watch WB consistency across the set."
+        },
+        {
+          "id": "sp-4",
+          "title": "The sports business: leagues, parents, teams",
+          "duration_min": 6,
+          "summary": "Sports photography's markets: league and team contracts, parent portraits, tournament coverage, and athletic brands. The work is volume — consistent, correctly exposed, fast-turned — and the Pro class's pricing, workflow, and delivery lessons carry it.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "1600",
+            "shutter_speed": "1/1000",
+            "aperture": "f/2.8"
+          },
+          "practice_brief": "Business drill: draft a league coverage proposal — deliverables per team, per-player portrait options, turnaround promise — using the Pro pricing structure. Then shoot one practice session and deliver a five-image sample set on a 48-hour clock."
+        }
+      ]
+    },
+    {
+      "id": "macro-playbook",
+      "category": "Genre-specific",
+      "title": "Macro Playbook",
+      "cover_emoji": "🔬",
+      "tagline": "Tiny subjects, razor-thin focus, enormous patience",
+      "description": "Four lessons on close-up photography: magnification and working distance, lighting tiny subjects, focus discipline from rails to stacking, and the subjects and markets that reward the effort.",
+      "level": "Advanced",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "mc-1",
+          "title": "Magnification and working distance",
+          "duration_min": 6,
+          "summary": "Macro magnifies subject AND shake AND thin depth of field. Understand magnification ratios, working distance, and why a macro lens differs from a close-up filter — then accept that the depth of field lesson's four factors all conspire against you here.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/200",
+            "aperture": "f/8"
+          },
+          "practice_brief": "Magnification drill: photograph the same coin at your lens's closest focus, then with any extension (tube, close-up filter, or macro lens). Watch two things collapse together: working distance AND depth of field. The macro style's f/8 default exists because of this."
+        },
+        {
+          "id": "mc-2",
+          "title": "Light for tiny subjects",
+          "duration_min": 7,
+          "summary": "The lens is close enough to block its own light. Diffusion is everything: small diffusers, bounce cards, and off-camera flash at low power turn hard macro light into soft wrap. Watch the working distance budget — every modifier spends some of it.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/200",
+            "aperture": "f/8"
+          },
+          "practice_brief": "Diffusion drill: a small subject lit bare, then diffused with paper or a card — same position, same exposure. Compare shadow edges at 100%. Then bounce: a white card below the subject lifts the shadow side for free."
+        },
+        {
+          "id": "mc-3",
+          "title": "Focus discipline: rails, breath, and stacking",
+          "duration_min": 7,
+          "summary": "At macro distances, depth of field is millimeters — so focus becomes a physical discipline: tripod rails, focus peaking, or the move-and-burst technique. For subjects deeper than one plane allows, focus stacking from the Advanced techniques lesson finishes the job.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/200",
+            "aperture": "f/8"
+          },
+          "practice_brief": "Stacking drill: a small still subject, camera locked, focus stepped front to back in even increments — five to eight frames — then stack in software per the Advanced panorama/stacking lesson. Review at 100% for seams. One subject, razor sharp front to back."
+        },
+        {
+          "id": "mc-4",
+          "title": "Macro subjects and markets",
+          "duration_min": 6,
+          "summary": "Macro's markets: nature and garden work, product detail shots for makers, textures and prints. The subjects are findable in any garden or kitchen drawer — the discipline from this playbook is the differentiator, and the Intermediate workflow lesson handles the deliverables.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/200",
+            "aperture": "f/8"
+          },
+          "practice_brief": "Portfolio drill: build a five-image macro set — one insect or flower, one texture, one product detail, one water droplet, one free choice — with consistent light across the set. The consistency is what makes it a portfolio rather than five lucky frames."
+        }
+      ]
+    },
+    {
+      "id": "fashion-playbook",
+      "category": "Genre-specific",
+      "title": "Fashion Playbook",
+      "cover_emoji": "👗",
+      "tagline": "Crew, styling, and garment-true light",
+      "description": "Four lessons on editorial and lookbook work: the fashion set and its crew, light and styling for editorial looks, movement and fabric, and the business of test shoots and agencies. The Fashion style's garment-true color rule drives every drill.",
+      "level": "Intermediate",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "fs-1",
+          "title": "The fashion set: crew and mood boards",
+          "duration_min": 6,
+          "summary": "Fashion is a team sport: model, stylist, makeup, and photographer working from one mood board. Learn the set's roles, how a mood board aligns everyone before the shoot, and why the photographer directs the look while the stylist owns the garment.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/200",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Mood-board drill: build a three-image mood board for one look (palette, light, pose references), then shoot five frames of a willing subject to the board. The team reads the board and executes — that alignment is the fashion skill."
+        },
+        {
+          "id": "fs-2",
+          "title": "Light and styling: editorial looks",
+          "duration_min": 7,
+          "summary": "Editorial light is shaped and intentional: one key with intent, negative fill for drama, and a look that matches the garment's character. Styling owns wrinkles, tags, and fit — the camera owns the light. Garment-true color is non-negotiable; the Fashion style's WB discipline exists for the client's returns.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/200",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Look drill: shoot one outfit three ways — bright commercial, moody editorial, and high-contrast graphic — same garment, same model. Then the garment-true check: gray card WB, zoom to 100% on seams and hues. The Fashion style's WB rule isn't taste; it's the client's contract."
+        },
+        {
+          "id": "fs-3",
+          "title": "Movement and fabric",
+          "duration_min": 6,
+          "summary": "Fabric is motion: twirls, hems, wind machines and shutter choices. Faster shutters freeze structure; slower ones let fabric flow. Shoot the movement repeatedly — fashion frames are directed, rehearsed, and selected, not caught.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/320",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Movement drill: a flowing garment at 1/640 (structure frozen), 1/320 (partial flow), and 1/125 (full flow) — same twirl each time. Choose the treatment that suits the garment, then burst-shoot the best version and select the peak shape."
+        },
+        {
+          "id": "fs-4",
+          "title": "The fashion business: test shoots and agencies",
+          "duration_min": 6,
+          "summary": "Fashion careers start with test shoots: collaborations that build the book for models, stylists, and photographers together. Agency standards are specific — clean images, honest representation, and consistent delivery. The portfolio lesson's argument structure, pointed at the fashion market.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/200",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Test-shoot drill: plan one collaboration shoot — mood board, model or friend, one look — and deliver five edited frames within a week. Then build the fashion page of your portfolio per the Pro portfolio lesson: the niche's promise, proven in five images."
+        }
+      ]
+    },
+    {
+      "id": "travel-playbook",
+      "category": "Genre-specific",
+      "title": "Travel Playbook",
+      "cover_emoji": "🧭",
+      "tagline": "One bag, no reshoots, stories by the set",
+      "description": "Four lessons on travel craft: planning shoots around research and light, the three-shot habit in the field, people and culture with consent and respect, and the travel business of stock, licensing, and stories. Builds directly on the Intermediate landscape-and-travel lesson.",
+      "level": "Intermediate",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "tv-1",
+          "title": "Planning travel shoots",
+          "duration_min": 6,
+          "summary": "Travel photography starts at home: research the place's icons and its corners, the light's direction by hour, the events and permits, and a shot list wide enough to survive weather. The three-shot habit — wide, detail, scale — planned per location.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/125",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Plan drill: choose a nearby town and write its one-page shoot plan — three locations, the light window for each, and the three-shot list per location. Execute one location and grade the plan honestly: what did the research predict?"
+        },
+        {
+          "id": "tv-2",
+          "title": "The three-shot habit in the field",
+          "duration_min": 6,
+          "summary": "Wide, detail, scale — at every stop. The wide establishes; the detail proves you were there; the scale shot makes the viewer feel the size. Work each viewpoint before moving: the Intermediate lesson's discipline, applied at travel pace with one bag.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/125",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Field drill: one location, three frames — wide with a foreground anchor, a detail the wide would swallow, and a scale frame with a person or vehicle. Review as a story: does the set say what the place felt like? Then note the hour you'd return for."
+        },
+        {
+          "id": "tv-3",
+          "title": "People and culture: consent and respect",
+          "duration_min": 7,
+          "summary": "Travel photographs of people carry the Advanced ethics lesson's full weight, in places where you don't share language or context. Learn the local norms, ask with gestures and respect, buy the craft or the coffee, and photograph people WITH agency — as contributors to the frame, not exhibits in it.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/250",
+            "aperture": "f/4"
+          },
+          "practice_brief": "Consent drill: photograph a willing subject (friend or family) AS a travel portrait — ask first, show the result, learn one thing about them for the caption. Then write your personal travel-photography consent rule into the positions document from the Advanced ethics lesson."
+        },
+        {
+          "id": "tv-4",
+          "title": "The travel business: stock, licensing, stories",
+          "duration_min": 6,
+          "summary": "Travel work monetizes as licensed stock, commissioned stories, and destination collaborations — all built on the workflow discipline: releases where needed, consistent editing, and sets that tell complete stories. The Pro operations map, carried in one bag.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/125",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Business drill: take one travel set through the Pro delivery pipeline — proof gallery, written rules, license summary — and identify which three frames would lead a stock submission or pitch. The set that tells a complete story is the set that sells."
+        }
+      ]
+    },
+    {
+      "id": "underwater-playbook",
+      "category": "Genre-specific",
+      "title": "Underwater Playbook",
+      "cover_emoji": "🤿",
+      "tagline": "Minimum water, maximum light, certified divers only",
+      "description": "Four lessons on the most equipment-bound genre: housings and preparation, underwater light and the red-loss problem, buoyancy and technique, and the subjects from reefs to pools. Certification and safety are prerequisites, not lessons.",
+      "level": "Advanced",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "uw-1",
+          "title": "Housing and equipment: preparation is the genre",
+          "duration_min": 7,
+          "summary": "Underwater photography begins on dry land: the housing, o-ring care, lens ports, and the test dive that catches floods before they matter. Equipment failure underwater isn't an inconvenience — it ends the dive. Preparation IS the underwater skill.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/160",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Prep drill: write and rehearse your housing routine — o-ring inspection, seal test, port check — until it's a checklist you could do nervous. The pool is the rehearsal space: test everything in shallow water before the real dive. The Underwater style's settings assume this preparation exists."
+        },
+        {
+          "id": "uw-2",
+          "title": "Light underwater: red loss and strobes",
+          "duration_min": 7,
+          "summary": "Water eats red light with every meter of depth — everything turns blue-green, and the fix is distance and strobes. Get close (the minimum-water rule), light with strobes from the sides, and expose for the subject while the water falls to blue behind. The Underwater style's ISO and shutter defaults assume strobe work.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/160",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "The simulator can't go underwater, but the color lesson travels: shoot a red object through increasing amounts of glass or water at home and watch the cast deepen — that's the ocean's red loss, visible in miniature. In the field: minimum water between lens and subject, strobes angled outward against backscatter."
+        },
+        {
+          "id": "uw-3",
+          "title": "Buoyancy and technique: shooting while diving",
+          "duration_min": 7,
+          "summary": "Underwater photography is a diving skill first: neutral buoyancy, controlled breathing, and never touching the reef. Compose by moving your whole body — there's no tripod — and shoot upward or level for separation. Safety and certification are prerequisites: this playbook assumes trained divers.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/160",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Buoyancy drill (in water, certified divers only): hover motionless at one meter for a full minute, then compose and shoot without touching anything. The stillness you practice is the sharpness you get — platform stability is the underwater equivalent of the tripod."
+        },
+        {
+          "id": "uw-4",
+          "title": "Underwater subjects: reefs, divers, pools",
+          "duration_min": 6,
+          "summary": "The genre's subjects: reef life and behavior, divers in the frame for scale and story, and pools as the controlled studio for technique practice. Markets include dive shops, tourism, and conservation organizations — where the ethics rule doubles: the reef's welfare outranks every frame.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Advanced",
+          "practice_preset": {
+            "iso": "400",
+            "shutter_speed": "1/160",
+            "aperture": "f/5.6"
+          },
+          "practice_brief": "Subject drill: one pool session as the controlled studio — a subject on a white background, strobes practiced, minimum-water discipline rehearsed. Then the conservation angle: organizations need honest underwater imagery, and that market rewards certified, careful shooters."
+        }
+      ]
+    },
+    {
+      "id": "conceptual-playbook",
+      "category": "Genre-specific",
+      "title": "Conceptual Playbook",
+      "cover_emoji": "🎭",
+      "tagline": "Ideas first, symbols second, camera third",
+      "description": "Four lessons on staged photography built around ideas: concept and symbol development, building the frame with props and sets, series thinking with a consistent visual language, and the markets — galleries, commissions, and personal projects.",
+      "level": "Intermediate",
+      "price": "paid",
+      "lessons": [
+        {
+          "id": "cn-1",
+          "title": "Idea first: concepts and symbols",
+          "duration_min": 6,
+          "summary": "Conceptual photography starts with a sentence: the idea the image must express. Then symbols — objects, colors, gestures that carry the idea visually. Sketch before shooting: the frame is built, not found, and a concept that needs a caption to land needs restaging.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/125",
+            "aperture": "f/8"
+          },
+          "practice_brief": "Symbol drill: pick an abstract idea — growth, isolation, time — and stage three frames, each using a different object as the symbol. Then ask a friend to name the idea from each image. The one they name correctly is the one with a readable concept."
+        },
+        {
+          "id": "cn-2",
+          "title": "Building the frame: props, sets, compositing",
+          "duration_min": 7,
+          "summary": "Conceptual frames are constructed: props placed, sets built, and sometimes composites assembled from multiple captures. The capture rules from the Advanced combining lesson apply — locked camera, consistent light, one variable — because a composite is only as clean as its parts.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/125",
+            "aperture": "f/8"
+          },
+          "practice_brief": "Build drill: stage one concept with three props — one hero, two supporting — on a tripod at base ISO. Shoot takes, adjust the staging (not just the settings), and compare which arrangement says the idea cleanest. Restage until it reads without a caption."
+        },
+        {
+          "id": "cn-3",
+          "title": "Series thinking: one visual language",
+          "duration_min": 6,
+          "summary": "Conceptual work lives in sets: three to ten frames sharing a visual language — light, palette, framing — so the series reads as one voice. The personal-style audit from the Advanced class becomes a production tool: your found patterns are the series' language.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/125",
+            "aperture": "f/8"
+          },
+          "practice_brief": "Series drill: stage three frames of one concept with matched light, palette, and framing — the set should read as one voice. Then break one frame's language deliberately and see how loudly it shouts. Consistency is the conceptual photographer's signature."
+        },
+        {
+          "id": "cn-4",
+          "title": "The conceptual business: galleries and commissions",
+          "duration_min": 6,
+          "summary": "Conceptual work sells as fine-art prints, gallery series, and conceptual commissions for brands and publications that want an idea visualized. The personal project is the portfolio: commissions come from series that prove you can think AND execute.",
+          "video_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+          "video_kind": "mp4",
+          "difficulty": "Intermediate",
+          "practice_preset": {
+            "iso": "100",
+            "shutter_speed": "1/125",
+            "aperture": "f/8"
+          },
+          "practice_brief": "Portfolio drill: complete a three-frame concept series — idea, build, consistency — and write the one-sentence statement for the set. Then draft the pitch: which publication, gallery, or brand would this concept serve, and what would you propose next?"
+        }
+      ]
+    }
+  ]
+}

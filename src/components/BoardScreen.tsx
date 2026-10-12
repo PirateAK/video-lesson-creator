@@ -24,7 +24,6 @@ export default function BoardScreen() {
   const select = useStore((s) => s.select);
   const addCustom = useStore((s) => s.addCustom);
   const removeSlot = useStore((s) => s.removeSlot);
-  const importRaw = useStore((s) => s.importRaw);
 
   const fileRef = useRef<HTMLInputElement>(null);
   const [customTitle, setCustomTitle] = useState("");
@@ -54,8 +53,7 @@ export default function BoardScreen() {
     return c;
   }, [slots]);
 
-  const onImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files ?? []);
+  const onImport = async (e: React.ChangeEvent<HTMLInputElement>) => {    const files = Array.from(e.target.files ?? []);
     e.target.value = "";
     if (!files.length) return;
     setImportError(null);
@@ -66,14 +64,6 @@ export default function BoardScreen() {
       setImportNote(null);
       setImportError(err instanceof Error ? err.message : "Import failed.");
     }
-  };
-
-  const devSeed = () => {
-    // dev convenience — real imports use the file panel
-    void (async () => {
-      const [{ DEV_COURSES, DEV_DRAFTS, DEV_LABEL }] = await Promise.all([import("../lib/devData")]);
-      importRaw(DEV_COURSES as never, DEV_DRAFTS, DEV_LABEL);
-    })();
   };
 
   return (
@@ -143,13 +133,6 @@ export default function BoardScreen() {
             </button>
           </form>
         </div>
-        <div className="card panel">
-          <strong>Developer seed</strong>
-          <p className="muted small">Load the sibling instructor repo snapshot (dev environment only).</p>
-          <button className="btn ghost" onClick={devSeed}>
-            🌱 Seed from repo
-          </button>
-        </div>
       </div>
 
       {grouped.map((group) => (
@@ -197,8 +180,8 @@ export default function BoardScreen() {
           <div style={{ fontSize: "2rem" }}>📥</div>
           <h3>No lessons loaded yet</h3>
           <p className="muted">
-            Import <strong>training_courses.json</strong> (+ lesson drafts) above, or use the
-            developer seed in this workspace.
+            Import <strong>training_courses.json</strong> (+ lesson drafts) above — a bundled
+            snapshot also ships with the tool and loads automatically on first run.
           </p>
         </div>
       )}
