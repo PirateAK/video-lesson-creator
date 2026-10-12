@@ -15,6 +15,7 @@ import {
 } from "../lib/takes";
 import { clampTrim } from "../lib/takes";
 import { trimTake } from "../lib/trim";
+import { applyKey, fitSize, hexToRgb, lightingFilter, rgbToHex } from "../lib/videofx";
 import type { Slot } from "../lib/types";
 
 interface DeviceOption {
@@ -29,6 +30,7 @@ export default function Recorder({ slot }: { slot: Slot }) {
   const markTakeExported = useStore((s) => s.markTakeExported);
 
   const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const chunksRef = useRef<BlobPart[]>([]);
@@ -53,6 +55,18 @@ export default function Recorder({ slot }: { slot: Slot }) {
   const [trimId, setTrimId] = useState<string | null>(null);
   const [trimBusy, setTrimBusy] = useState(false);
   const [trimNote, setTrimNote] = useState<string | null>(null);
+
+  // camera processing (lighting + digital backdrop)
+  const [brightness, setBrightness] = useState(100);
+  const [contrast, setContrast] = useState(100);
+  const [backdropOn, setBackdropOn] = useState(false);
+  const [backdropColor, setBackdropColor] = useState("#0b6623");
+  const [keyColor, setKeyColor] = useState("#00b140");
+  const [tolerance, setTolerance] = useState(60);
+  const [pickMode, setPickMode] = useState(false);
+  const fxRef = useRef({ brightness, contrast, backdropOn, backdropColor, keyColor, tolerance, pickMode });
+  fxRef.current = { brightness, contrast, backdropOn, backdropColor, keyColor, tolerance, pickMode };
+
   const takes = slot.takes ?? [];
 
   const script = slot.scriptOverride ?? slot.scriptSource;
@@ -103,6 +117,57 @@ export default function Recorder({ slot }: { slot: Slot }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cameraId, micId]);
 
+  // ---- processing canvas: lighting filter + chroma-key backdrop ------------
+  // The canvas is both the preview and the recording source — WYSIWYG.
+  useEffect(() => {
+    if (!ready) return;
+    let raf = 0;
+    const draw = () => {
+      const fx = fxRef.current;
+      const video = videoRef.current;
+      const canvas = canvasRef.current;
+      if (video && canvas && video.videoWidth) {
+        const { w, h } = fitSize(video.videoWidth, video.videoHeight);
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+          const filter = lightingFilter(fx.brightness, fx.contrast);
+          ctx.filter = filter || "none";
+          ctx.drawImage(video, 0, 0, w, h);
+          ctx.filter = "none";
+          if (fx.backdropOn) {
+            const img = ctx.getImageData(0, 0, w, h);
+            applyKey(img.data, {
+              backdropOn: true,
+              keyRgb: hexToRgb(fx.keyColor),
+              tolerance: fx.tolerance,
+              backdropRgb: hexToRgb(fx.backdropColor),
+            });
+            ctx.putImageData(img, 0, 0);
+          }
+        }
+      }
+      raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(raf);
+  }, [ready]);
+
+  /** What gets recorded: the processed canvas when any effect is active,
+   * otherwise the raw camera stream (zero-cost path). */
+  const recordStream = (): MediaStream | null => {
+    const fx = fxRef.current;
+    const base = streamRef.current;
+    if (!base) return null;
+    const processing = fx.backdropOn || fx.brightness !== 100 || fx.contrast !== 100;
+    if (!processing || !canvasRef.current) return base;
+    const canvasStream = canvasRef.current.captureStream(30);
+    return new MediaStream([...canvasStream.getVideoTracks(), ...base.getAudioTracks()]);
+  };
+
   // ---- recording ------------------------------------------------------------
   const startRecording = () => {
     if (!streamRef.current || recording) return;
@@ -110,8 +175,10 @@ export default function Recorder({ slot }: { slot: Slot }) {
       setStreamError("This browser can't record video (MediaRecorder unavailable).");
       return;
     }
+    const stream = recordStream();
+    if (!stream) return;
     chunksRef.current = [];
-    recorderRef.current = new MediaRecorder(streamRef.current, { mimeType: mime });
+    recorderRef.current = new MediaRecorder(stream, { mimeType: mime });
     recorderRef.current.ondataavailable = (e) => {
       if (e.data.size > 0) chunksRef.current.push(e.data);
     };
@@ -255,8 +322,24 @@ export default function Recorder({ slot }: { slot: Slot }) {
 
       <div className={`rec-stage ${recording ? "recording" : ""}`}>
         <div className="rec-cam">
-          <video ref={videoRef} muted playsInline className="rec-video" />
+          <video ref={videoRef} muted playsInline className="rec-raw" />
+          <canvas
+            ref={canvasRef}
+            className={`rec-video ${pickMode ? "picking" : ""}`}
+            onClick={(e) => {
+              if (!pickMode || !canvasRef.current) return;
+              const rect = canvasRef.current.getBoundingClientRect();
+              const x = Math.round(((e.clientX - rect.left) / rect.width) * canvasRef.current.width);
+              const y = Math.round(((e.clientY - rect.top) / rect.height) * canvasRef.current.height);
+              const ctx = canvasRef.current.getContext("2d");
+              if (!ctx) return;
+              const d = ctx.getImageData(x, y, 1, 1).data;
+              setKeyColor(rgbToHex([d[0], d[1], d[2]]));
+              setPickMode(false);
+            }}
+          />
           {!ready && !streamError && <div className="rec-placeholder">Starting camera…</div>}
+          {pickMode && <div className="pick-hint">Click your backdrop in the preview…</div>}
           {recording && (
             <div className="rec-badge">
               <span className="rec-dot" /> REC {formatDuration(elapsed)}
@@ -304,6 +387,73 @@ export default function Recorder({ slot }: { slot: Slot }) {
             ))}
           </div>
         </div>
+      </div>
+
+      <div className="fx-panel">
+        <div className="fx-row">
+          <label className="small">
+            💡 Light {brightness}%
+            <input
+              type="range"
+              min={50}
+              max={160}
+              value={brightness}
+              onChange={(e) => setBrightness(Number(e.target.value))}
+            />
+          </label>
+          <label className="small">
+            ◐ Contrast {contrast}%
+            <input
+              type="range"
+              min={80}
+              max={130}
+              value={contrast}
+              onChange={(e) => setContrast(Number(e.target.value))}
+            />
+          </label>
+          <label className="fx-check small">
+            <input
+              type="checkbox"
+              checked={backdropOn}
+              onChange={(e) => setBackdropOn(e.target.checked)}
+            />
+            🖼 Digital backdrop
+          </label>
+        </div>
+        {backdropOn && (
+          <div className="fx-row">
+            <label className="small">
+              Backdrop color
+              <input type="color" value={backdropColor} onChange={(e) => setBackdropColor(e.target.value)} />
+            </label>
+            <label className="small">
+              Key color
+              <input type="color" value={keyColor} onChange={(e) => setKeyColor(e.target.value)} />
+            </label>
+            <button
+              className="btn small"
+              onClick={() => setPickMode((v) => !v)}
+              title="Sample the key color by clicking your backdrop in the preview"
+            >
+              {pickMode ? "👆 Click the preview…" : "💧 Pick key from preview"}
+            </button>
+            <label className="small">
+              Tolerance {tolerance}
+              <input
+                type="range"
+                min={20}
+                max={140}
+                value={tolerance}
+                onChange={(e) => setTolerance(Number(e.target.value))}
+              />
+            </label>
+            <span className="muted small">
+              Old-school chroma key: hang a solid green or blue sheet behind you, click it in the
+              preview, and it's painted over. Lighting applies first, so dim the room to help the
+              key.
+            </span>
+          </div>
+        )}
       </div>
 
       <div className="rec-actions">
