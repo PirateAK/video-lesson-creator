@@ -17,7 +17,7 @@ import {
 import { clampTrim } from "../lib/takes";
 import { trimTake } from "../lib/trim";
 import { applyKey, fitSize, hexToRgb, isKeyViable, lightingFilter, rgbToHex } from "../lib/videofx";
-import { getSegmenter, maskToAlphaCanvas } from "../lib/personMask";
+import { getSegmenter, maskToAlphaCanvas, resetSegmenter } from "../lib/personMask";
 import type { Slot } from "../lib/types";
 
 interface DeviceOption {
@@ -73,6 +73,8 @@ export default function Recorder({ slot }: { slot: Slot }) {
   const [pickMode, setPickMode] = useState(false);
   const [personStatus, setPersonStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [personError, setPersonError] = useState<string | null>(null);
+  const personErrCount = useRef(0);
+  const cpuRetryDone = useRef(false);
   const fxRef = useRef({ brightness, contrast, backdropMode, backdropColor, keyColor, tolerance, pickMode });
   fxRef.current = { brightness, contrast, backdropMode, backdropColor, keyColor, tolerance, pickMode };
 
@@ -209,9 +211,32 @@ export default function Recorder({ slot }: { slot: Slot }) {
                   pctx.globalCompositeOperation = "source-over";
                   ctx.drawImage(person, 0, 0);
                 }
-              } catch {
-                // a segmentation hiccup must never kill the preview loop —
-                // the raw (lit) frame simply shows until the next successful pass
+                if (personError !== null) {
+                  personErrCount.current = 0;
+                  setPersonError(null);
+                }
+              } catch (err) {
+                // surface the failure AND self-heal: three GPU failures in a row
+                // rebuild the segmenter on the CPU delegate
+                personErrCount.current += 1;
+                setPersonError(
+                  `Person model error: ${err instanceof Error ? err.message : "unknown"}`,
+                );
+                if (personErrCount.current >= 3 && !cpuRetryDone.current) {
+                  cpuRetryDone.current = true;
+                  resetSegmenter();
+                  setPersonStatus("loading");
+                  void getSegmenter(true)
+                    .then((s) => {
+                      segmenterRef.current = s;
+                      personErrCount.current = 0;
+                      setPersonStatus("ready");
+                    })
+                    .catch((e2) => {
+                      setPersonStatus("error");
+                      setPersonError(e2 instanceof Error ? e2.message : "Person model failed to load.");
+                    });
+                }
               }
             }
           }
@@ -587,8 +612,9 @@ export default function Recorder({ slot }: { slot: Slot }) {
             </label>
             <span className="muted small">
               {personStatus === "loading" && "Loading the person model (first time takes a moment)…"}
-              {personStatus === "ready" && "Person cut-out is live — the model finds you and paints everything else. Works without any backdrop."}
+              {personStatus === "ready" && !personError && "Person cut-out is live — the model finds you and paints everything else. Works without any backdrop."}
               {personStatus === "error" && <span className="note-bad">{personError}</span>}
+              {personStatus === "ready" && personError && <span className="note-bad">{personError}</span>}
             </span>
           </div>
         )}

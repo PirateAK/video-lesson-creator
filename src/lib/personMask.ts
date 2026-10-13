@@ -6,7 +6,13 @@ import { FilesetResolver, ImageSegmenter, type MPMask } from "@mediapipe/tasks-v
 
 let segmenterPromise: Promise<ImageSegmenter> | null = null;
 
-export async function getSegmenter(): Promise<ImageSegmenter> {
+/** Drop the cached segmenter so the next getSegmenter() rebuilds it
+ * (used to force a CPU retry after repeated GPU failures). */
+export function resetSegmenter(): void {
+  segmenterPromise = null;
+}
+
+export async function getSegmenter(forceCpu = false): Promise<ImageSegmenter> {
   if (!segmenterPromise) {
     segmenterPromise = (async () => {
       const fileset = await FilesetResolver.forVisionTasks("/mediapipe/wasm");
@@ -17,6 +23,7 @@ export async function getSegmenter(): Promise<ImageSegmenter> {
           outputCategoryMask: true,
           outputConfidenceMasks: false,
         });
+      if (forceCpu) return make("CPU");
       try {
         return await make("GPU");
       } catch {
