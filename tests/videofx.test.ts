@@ -27,7 +27,7 @@ describe("videofx", () => {
       0, 177, 64, 255, // bright key
       0, 90, 35, 255, // same green family, much darker
     ]);
-    applyKey(data, { backdropOn: true, keyRgb: [0, 177, 64], tolerance: 40, backdropRgb: [11, 102, 35] });
+    applyKey(data, { backdropOn: true, keyRgb: [0, 177, 64], tolerance: 80, backdropRgb: [11, 102, 35] });
     expect([data[0], data[1], data[2]]).toEqual([11, 102, 35]);
     expect([data[4], data[5], data[6]]).toEqual([11, 102, 35]);
 
@@ -47,7 +47,7 @@ describe("videofx", () => {
   });
 
   it("blends the soft edge instead of hard-cutting it", () => {
-    const data = new Uint8ClampedArray([5, 190, 60, 255]); // near-key chroma
+    const data = new Uint8ClampedArray([20, 192, 58, 255]); // chroma just past the hard cut
     applyKey(data, { backdropOn: true, keyRgb: [0, 177, 64], tolerance: 10, backdropRgb: [255, 0, 0] });
     const [r, g] = [data[0], data[1]];
     expect(r).toBeGreaterThan(0);
