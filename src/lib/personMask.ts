@@ -58,8 +58,8 @@ export function maskToAlphaCanvas(
   const img = ctx.createImageData(w, h);
   for (let i = 0; i < data.length; i++) {
     const o = i * 4;
-    const cur = data[i] === 0 ? 0.65 : 0;
-    const prev = prevData && prevData[i] === 0 ? 0.35 : 0;
+    const cur = data[i] === 0 ? 0.55 : 0;
+    const prev = prevData && prevData[i] === 0 ? 0.45 : 0;
     img.data[o] = 255;
     img.data[o + 1] = 255;
     img.data[o + 2] = 255;
