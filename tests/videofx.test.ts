@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyKey, fitSize, hexToRgb, lightingFilter, rgbToHex } from "../src/lib/videofx";
+import { applyKey, fitSize, hexToRgb, isKeyViable, lightingFilter, rgbToHex } from "../src/lib/videofx";
 
 describe("videofx", () => {
   it("parses and serializes colors", () => {
@@ -9,7 +9,6 @@ describe("videofx", () => {
   });
 
   it("replaces keyed pixels and keeps the subject", () => {
-    // one exact-key pixel, one near pixel, one far (subject) pixel
     const data = new Uint8ClampedArray([0, 177, 64, 255, 10, 170, 60, 255, 200, 150, 120, 255]);
     applyKey(data, {
       backdropOn: true,
@@ -22,11 +21,34 @@ describe("videofx", () => {
     expect([data[8], data[9], data[10]]).toEqual([200, 150, 120]); // subject kept
   });
 
+  it("keys by CHROMA: a bright or dark version of the backdrop both key, skin never does", () => {
+    // bright green screen and its dark shadowed fold share chroma — both key
+    const data = new Uint8ClampedArray([
+      0, 177, 64, 255, // bright key
+      0, 90, 35, 255, // same green family, much darker
+    ]);
+    applyKey(data, { backdropOn: true, keyRgb: [0, 177, 64], tolerance: 40, backdropRgb: [11, 102, 35] });
+    expect([data[0], data[1], data[2]]).toEqual([11, 102, 35]);
+    expect([data[4], data[5], data[6]]).toEqual([11, 102, 35]);
+
+    // skin with SIMILAR luminance to the key must survive (the old RGB-distance bug)
+    const skin = new Uint8ClampedArray([224, 172, 150, 255]); // light warm tone, luma ≈ key
+    applyKey(skin, { backdropOn: true, keyRgb: [0, 177, 64], tolerance: 90, backdropRgb: [11, 102, 35] });
+    expect(skin[0]).toBe(224);
+    expect(skin[1]).toBe(172);
+    expect(skin[2]).toBe(150);
+  });
+
+  it("flags gray/white key colors as unkeyable", () => {
+    expect(isKeyViable([230, 228, 220])).toBe(false); // light wall
+    expect(isKeyViable([128, 128, 128])).toBe(false); // gray
+    expect(isKeyViable([0, 177, 64])).toBe(true); // chroma green
+    expect(isKeyViable([30, 60, 200])).toBe(true); // blue
+  });
+
   it("blends the soft edge instead of hard-cutting it", () => {
-    const data = new Uint8ClampedArray([5, 190, 60, 255]); // distance ≈ 14.5 from key
+    const data = new Uint8ClampedArray([5, 190, 60, 255]); // near-key chroma
     applyKey(data, { backdropOn: true, keyRgb: [0, 177, 64], tolerance: 10, backdropRgb: [255, 0, 0] });
-    // between the hard cut (10) and the soft edge (16): blended toward red —
-    // not fully red, not the original green
     const [r, g] = [data[0], data[1]];
     expect(r).toBeGreaterThan(0);
     expect(r).toBeLessThan(255);

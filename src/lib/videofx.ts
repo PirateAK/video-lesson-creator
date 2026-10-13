@@ -22,11 +22,15 @@ export function rgbToHex(rgb: [number, number, number]): string {
   return "#" + rgb.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
 }
 
-/** Replace keyed pixels with the backdrop color. Soft edge blends between
- * tolerance and tolerance*1.6 so hair/edges don't get a hard fringe.
- * Mutates `data` (RGBA, row-major) in place. */
+/** Replace keyed pixels with the backdrop color. Keying runs on CHROMA ONLY
+ * (YCbCr Cb/Cr — brightness ignored), so a bright green screen keys even when
+ * the subject's skin has similar luminance: skin chroma is orange-ish and can
+ * never match green chroma. Soft edge blends between tolerance and
+ * tolerance*1.6 so hair/edges don't get a hard fringe. Mutates `data` (RGBA,
+ * row-major) in place. */
 export function applyKey(data: Uint8ClampedArray, s: FxSettings): void {
-  const [kr, kg, kb] = s.keyRgb;
+  const kcb = 128 - 0.168736 * s.keyRgb[0] - 0.331264 * s.keyRgb[1] + 0.5 * s.keyRgb[2];
+  const kcr = 128 + 0.5 * s.keyRgb[0] - 0.418688 * s.keyRgb[1] - 0.081312 * s.keyRgb[2];
   const [br, bg, bb] = s.backdropRgb;
   const tol = Math.max(4, s.tolerance);
   const soft = tol * 1.6;
@@ -34,21 +38,34 @@ export function applyKey(data: Uint8ClampedArray, s: FxSettings): void {
   const soft2 = soft * soft;
 
   for (let i = 0; i < data.length; i += 4) {
-    const dr = data[i] - kr;
-    const dg = data[i + 1] - kg;
-    const db = data[i + 2] - kb;
-    const d2 = dr * dr + dg * dg + db * db;
+    const r = data[i];
+    const g = data[i + 1];
+    const b = data[i + 2];
+    const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+    const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+    const dcb = cb - kcb;
+    const dcr = cr - kcr;
+    const d2 = dcb * dcb + dcr * dcr;
     if (d2 <= tol2) {
       data[i] = br;
       data[i + 1] = bg;
       data[i + 2] = bb;
     } else if (d2 < soft2) {
       const t = (Math.sqrt(d2) - tol) / (soft - tol); // 0..1 toward "keep"
-      data[i] = data[i] * t + br * (1 - t);
-      data[i + 1] = data[i + 1] * t + bg * (1 - t);
-      data[i + 2] = data[i + 2] * t + bb * (1 - t);
+      data[i] = r * t + br * (1 - t);
+      data[i + 1] = g * t + bg * (1 - t);
+      data[i + 2] = b * t + bb * (1 - t);
     }
   }
+}
+
+/** A key color needs real saturation to be keyable — grays and whites share
+ * chroma with half the frame (including faces) and can't separate. */
+export function isKeyViable(rgb: [number, number, number]): boolean {
+  const max = Math.max(rgb[0], rgb[1], rgb[2]);
+  const min = Math.min(rgb[0], rgb[1], rgb[2]);
+  if (max === 0) return false;
+  return (max - min) / max >= 0.2;
 }
 
 /** CSS filter string for the lighting pass (drawImage-time, GPU accelerated). */

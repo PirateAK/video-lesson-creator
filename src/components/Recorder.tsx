@@ -16,7 +16,7 @@ import {
 } from "../lib/takes";
 import { clampTrim } from "../lib/takes";
 import { trimTake } from "../lib/trim";
-import { applyKey, fitSize, hexToRgb, lightingFilter, rgbToHex } from "../lib/videofx";
+import { applyKey, fitSize, hexToRgb, isKeyViable, lightingFilter, rgbToHex } from "../lib/videofx";
 import type { Slot } from "../lib/types";
 
 interface DeviceOption {
@@ -479,6 +479,12 @@ export default function Recorder({ slot }: { slot: Slot }) {
               preview, and it's painted over. Lighting applies first, so dim the room to help the
               key.
             </span>
+            {!isKeyViable(hexToRgb(keyColor)) && (
+              <div className="note-bad small">
+                ⚠ That key color is too gray/white to key cleanly — grays share color with skin
+                and everything else light. Use a saturated green or blue backdrop and sample that.
+              </div>
+            )}
           </div>
         )}
       </div>
