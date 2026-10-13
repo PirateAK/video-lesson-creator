@@ -151,6 +151,9 @@ export default function Recorder({ slot }: { slot: Slot }) {
       const fx = fxRef.current;
       const video = videoRef.current;
       const canvas = canvasRef.current;
+      // offscreen compositing layers — created lazily, kept between frames
+      if (!personCanvasRef.current) personCanvasRef.current = document.createElement("canvas");
+      if (!personMaskRef.current) personMaskRef.current = document.createElement("canvas");
       if (video && canvas && video.videoWidth) {
         const { w, h } = fitSize(video.videoWidth, video.videoHeight);
         if (canvas.width !== w || canvas.height !== h) {
@@ -186,24 +189,29 @@ export default function Recorder({ slot }: { slot: Slot }) {
             const person = personCanvasRef.current;
             const maskC = personMaskRef.current;
             if (segmenter && person && maskC) {
-              segmenter.segmentForVideo(video, performance.now(), (result) => {
-                if (result.categoryMask) maskToAlphaCanvas(result.categoryMask, maskC);
-              });
-              // backdrop plate
-              ctx.fillStyle = fx.backdropColor;
-              ctx.fillRect(0, 0, w, h);
-              // person layer: video masked by the (slightly blurred) alpha mask
-              const pctx = person.getContext("2d");
-              if (pctx) {
-                pctx.clearRect(0, 0, w, h);
-                pctx.filter = filter || "none";
-                pctx.drawImage(video, 0, 0, w, h);
-                pctx.filter = "blur(2px)";
-                pctx.globalCompositeOperation = "destination-in";
-                pctx.drawImage(maskC, 0, 0, w, h);
-                pctx.filter = "none";
-                pctx.globalCompositeOperation = "source-over";
-                ctx.drawImage(person, 0, 0);
+              try {
+                segmenter.segmentForVideo(video, performance.now(), (result) => {
+                  if (result.categoryMask) maskToAlphaCanvas(result.categoryMask, maskC);
+                });
+                // backdrop plate
+                ctx.fillStyle = fx.backdropColor;
+                ctx.fillRect(0, 0, w, h);
+                // person layer: video masked by the (slightly blurred) alpha mask
+                const pctx = person.getContext("2d");
+                if (pctx) {
+                  pctx.clearRect(0, 0, w, h);
+                  pctx.filter = filter || "none";
+                  pctx.drawImage(video, 0, 0, w, h);
+                  pctx.filter = "blur(2px)";
+                  pctx.globalCompositeOperation = "destination-in";
+                  pctx.drawImage(maskC, 0, 0, w, h);
+                  pctx.filter = "none";
+                  pctx.globalCompositeOperation = "source-over";
+                  ctx.drawImage(person, 0, 0);
+                }
+              } catch {
+                // a segmentation hiccup must never kill the preview loop —
+                // the raw (lit) frame simply shows until the next successful pass
               }
             }
           }
