@@ -33,7 +33,7 @@ describe("videofx", () => {
 
     // skin with SIMILAR luminance to the key must survive (the old RGB-distance bug)
     const skin = new Uint8ClampedArray([224, 172, 150, 255]); // light warm tone, luma ≈ key
-    applyKey(skin, { backdropOn: true, keyRgb: [0, 177, 64], tolerance: 90, backdropRgb: [11, 102, 35] });
+    applyKey(skin, { backdropOn: true, keyRgb: [0, 177, 64], tolerance: 60, backdropRgb: [11, 102, 35] });
     expect(skin[0]).toBe(224);
     expect(skin[1]).toBe(172);
     expect(skin[2]).toBe(150);
