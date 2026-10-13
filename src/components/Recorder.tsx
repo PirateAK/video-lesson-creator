@@ -32,6 +32,7 @@ export default function Recorder({ slot }: { slot: Slot }) {
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const sampleRef = useRef<HTMLCanvasElement | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const importRef = useRef<HTMLInputElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -140,7 +141,9 @@ export default function Recorder({ slot }: { slot: Slot }) {
           ctx.filter = filter || "none";
           ctx.drawImage(video, 0, 0, w, h);
           ctx.filter = "none";
-          if (fx.backdropOn) {
+          // keying is SUSPENDED while picking — you see the raw room so you can
+          // actually aim at the sheet, and the sample reads raw pixels
+          if (fx.backdropOn && !fx.pickMode) {
             const img = ctx.getImageData(0, 0, w, h);
             applyKey(img.data, {
               backdropOn: true,
@@ -355,13 +358,28 @@ export default function Recorder({ slot }: { slot: Slot }) {
             className={`rec-video ${pickMode ? "picking" : ""}`}
             onClick={(e) => {
               if (!pickMode || !canvasRef.current) return;
-              const rect = canvasRef.current.getBoundingClientRect();
-              const x = Math.round(((e.clientX - rect.left) / rect.width) * canvasRef.current.width);
-              const y = Math.round(((e.clientY - rect.top) / rect.height) * canvasRef.current.height);
-              const ctx = canvasRef.current.getContext("2d");
-              if (!ctx) return;
-              const d = ctx.getImageData(x, y, 1, 1).data;
+              // sample from the RAW camera frame (offscreen) — never from the
+              // already-keyed preview, which would self-poison the key
+              const video = videoRef.current;
+              if (!video || !video.videoWidth) return;
+              let s = sampleRef.current;
+              if (!s) {
+                s = document.createElement("canvas");
+                sampleRef.current = s;
+              }
+              const w = 320;
+              const h = Math.max(1, Math.round(video.videoHeight * (w / video.videoWidth)));
+              s.width = w;
+              s.height = h;
+              const sctx = s.getContext("2d");
+              if (!sctx) return;
+              sctx.drawImage(video, 0, 0, w, h);
+              const rect = e.currentTarget.getBoundingClientRect();
+              const x = Math.min(w - 1, Math.max(0, Math.round(((e.clientX - rect.left) / rect.width) * w)));
+              const y = Math.min(h - 1, Math.max(0, Math.round(((e.clientY - rect.top) / rect.height) * h)));
+              const d = sctx.getImageData(x, y, 1, 1).data;
               setKeyColor(rgbToHex([d[0], d[1], d[2]]));
+              setTolerance(60); // sane default on every fresh sample
               setPickMode(false);
             }}
           />
@@ -464,12 +482,23 @@ export default function Recorder({ slot }: { slot: Slot }) {
             >
               {pickMode ? "👆 Click the preview…" : "💧 Pick key from preview"}
             </button>
+            <button
+              className="btn small ghost"
+              onClick={() => {
+                setKeyColor("#00b140");
+                setTolerance(60);
+                setBackdropColor("#0b6623");
+              }}
+              title="Restore default key, tolerance and backdrop color"
+            >
+              ↺ Reset key
+            </button>
             <label className="small">
               Tolerance {tolerance}
               <input
                 type="range"
                 min={20}
-                max={140}
+                max={100}
                 value={tolerance}
                 onChange={(e) => setTolerance(Number(e.target.value))}
               />
