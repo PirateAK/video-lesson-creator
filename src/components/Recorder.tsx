@@ -17,6 +17,7 @@ import {
 import { clampTrim } from "../lib/takes";
 import { trimTake } from "../lib/trim";
 import { applyKey, fitSize, hexToRgb, isKeyViable, lightingFilter, rgbToHex } from "../lib/videofx";
+import { getSegmenter, maskToAlphaCanvas } from "../lib/personMask";
 import type { Slot } from "../lib/types";
 
 interface DeviceOption {
@@ -33,6 +34,9 @@ export default function Recorder({ slot }: { slot: Slot }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sampleRef = useRef<HTMLCanvasElement | null>(null);
+  const personCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const personMaskRef = useRef<HTMLCanvasElement | null>(null);
+  const segmenterRef = useRef<import("@mediapipe/tasks-vision").ImageSegmenter | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const importRef = useRef<HTMLInputElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -62,13 +66,31 @@ export default function Recorder({ slot }: { slot: Slot }) {
   // camera processing (lighting + digital backdrop)
   const [brightness, setBrightness] = useState(100);
   const [contrast, setContrast] = useState(100);
-  const [backdropOn, setBackdropOn] = useState(false);
+  const [backdropMode, setBackdropMode] = useState<"off" | "chroma" | "person">("off");
   const [backdropColor, setBackdropColor] = useState("#0b6623");
   const [keyColor, setKeyColor] = useState("#00b140");
   const [tolerance, setTolerance] = useState(60);
   const [pickMode, setPickMode] = useState(false);
-  const fxRef = useRef({ brightness, contrast, backdropOn, backdropColor, keyColor, tolerance, pickMode });
-  fxRef.current = { brightness, contrast, backdropOn, backdropColor, keyColor, tolerance, pickMode };
+  const [personStatus, setPersonStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [personError, setPersonError] = useState<string | null>(null);
+  const fxRef = useRef({ brightness, contrast, backdropMode, backdropColor, keyColor, tolerance, pickMode });
+  fxRef.current = { brightness, contrast, backdropMode, backdropColor, keyColor, tolerance, pickMode };
+
+  // lazy-load the segmentation model the first time person cut-out is chosen
+  useEffect(() => {
+    if (backdropMode !== "person" || personStatus !== "idle") return;
+    setPersonStatus("loading");
+    void getSegmenter()
+      .then((segmenter) => {
+        segmenterRef.current = segmenter;
+        setPersonStatus("ready");
+      })
+      .catch((err) => {
+        setPersonStatus("error");
+        setPersonError(err instanceof Error ? err.message : "Could not load the person model.");
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [backdropMode]);
 
   const takes = slot.takes ?? [];
 
@@ -120,7 +142,7 @@ export default function Recorder({ slot }: { slot: Slot }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cameraId, micId]);
 
-  // ---- processing canvas: lighting filter + chroma-key backdrop ------------
+  // ---- processing canvas: lighting filter + backdrop modes -----------------
   // The canvas is both the preview and the recording source — WYSIWYG.
   useEffect(() => {
     if (!ready) return;
@@ -134,6 +156,10 @@ export default function Recorder({ slot }: { slot: Slot }) {
         if (canvas.width !== w || canvas.height !== h) {
           canvas.width = w;
           canvas.height = h;
+          if (personCanvasRef.current) {
+            personCanvasRef.current.width = w;
+            personCanvasRef.current.height = h;
+          }
         }
         const ctx = canvas.getContext("2d");
         if (ctx) {
@@ -141,9 +167,10 @@ export default function Recorder({ slot }: { slot: Slot }) {
           ctx.filter = filter || "none";
           ctx.drawImage(video, 0, 0, w, h);
           ctx.filter = "none";
-          // keying is SUSPENDED while picking — you see the raw room so you can
-          // actually aim at the sheet, and the sample reads raw pixels
-          if (fx.backdropOn && !fx.pickMode) {
+
+          if (fx.backdropMode === "chroma" && !fx.pickMode) {
+            // keying is SUSPENDED while picking — you see the raw room so you
+            // can actually aim at the sheet, and the sample reads raw pixels
             const img = ctx.getImageData(0, 0, w, h);
             applyKey(img.data, {
               backdropOn: true,
@@ -152,6 +179,33 @@ export default function Recorder({ slot }: { slot: Slot }) {
               backdropRgb: hexToRgb(fx.backdropColor),
             });
             ctx.putImageData(img, 0, 0);
+          } else if (fx.backdropMode === "person" && personStatus === "ready") {
+            // person cut-out: segment the RAW frame, then composite
+            // [backdrop color] + (video masked to the person)
+            const segmenter = segmenterRef.current;
+            const person = personCanvasRef.current;
+            const maskC = personMaskRef.current;
+            if (segmenter && person && maskC) {
+              segmenter.segmentForVideo(video, performance.now(), (result) => {
+                if (result.categoryMask) maskToAlphaCanvas(result.categoryMask, maskC);
+              });
+              // backdrop plate
+              ctx.fillStyle = fx.backdropColor;
+              ctx.fillRect(0, 0, w, h);
+              // person layer: video masked by the (slightly blurred) alpha mask
+              const pctx = person.getContext("2d");
+              if (pctx) {
+                pctx.clearRect(0, 0, w, h);
+                pctx.filter = filter || "none";
+                pctx.drawImage(video, 0, 0, w, h);
+                pctx.filter = "blur(2px)";
+                pctx.globalCompositeOperation = "destination-in";
+                pctx.drawImage(maskC, 0, 0, w, h);
+                pctx.filter = "none";
+                pctx.globalCompositeOperation = "source-over";
+                ctx.drawImage(person, 0, 0);
+              }
+            }
           }
         }
       }
@@ -159,7 +213,7 @@ export default function Recorder({ slot }: { slot: Slot }) {
     };
     raf = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(raf);
-  }, [ready]);
+  }, [ready, personStatus]);
 
   /** What gets recorded: the processed canvas when any effect is active,
    * otherwise the raw camera stream (zero-cost path). */
@@ -167,7 +221,7 @@ export default function Recorder({ slot }: { slot: Slot }) {
     const fx = fxRef.current;
     const base = streamRef.current;
     if (!base) return null;
-    const processing = fx.backdropOn || fx.brightness !== 100 || fx.contrast !== 100;
+    const processing = fx.backdropMode !== "off";
     if (!processing || !canvasRef.current) return base;
     const canvasStream = canvasRef.current.captureStream(30);
     return new MediaStream([...canvasStream.getVideoTracks(), ...base.getAudioTracks()]);
@@ -456,16 +510,17 @@ export default function Recorder({ slot }: { slot: Slot }) {
               onChange={(e) => setContrast(Number(e.target.value))}
             />
           </label>
-          <label className="fx-check small">
-            <input
-              type="checkbox"
-              checked={backdropOn}
-              onChange={(e) => setBackdropOn(e.target.checked)}
-            />
-            🖼 Digital backdrop
+          <label className="small">
+            🖼 Backdrop
+            <select value={backdropMode} onChange={(e) => setBackdropMode(e.target.value as typeof backdropMode)}>
+              <option value="off">Off — raw camera</option>
+              <option value="chroma">Chroma key — green/blue sheet</option>
+              <option value="person">Person cut-out — no sheet needed</option>
+            </select>
           </label>
         </div>
-        {backdropOn && (
+
+        {backdropMode === "chroma" && (
           <div className="fx-row">
             <label className="small">
               Backdrop color
@@ -504,9 +559,8 @@ export default function Recorder({ slot }: { slot: Slot }) {
               />
             </label>
             <span className="muted small">
-              Old-school chroma key: hang a solid green or blue sheet behind you, click it in the
-              preview, and it's painted over. Lighting applies first, so dim the room to help the
-              key.
+              Hang a solid green or blue sheet behind you, click it in the preview. Lighting
+              applies first, so dim the room to help the key.
             </span>
             {!isKeyViable(hexToRgb(keyColor)) && (
               <div className="note-bad small">
@@ -514,6 +568,20 @@ export default function Recorder({ slot }: { slot: Slot }) {
                 and everything else light. Use a saturated green or blue backdrop and sample that.
               </div>
             )}
+          </div>
+        )}
+
+        {backdropMode === "person" && (
+          <div className="fx-row">
+            <label className="small">
+              Backdrop color
+              <input type="color" value={backdropColor} onChange={(e) => setBackdropColor(e.target.value)} />
+            </label>
+            <span className="muted small">
+              {personStatus === "loading" && "Loading the person model (first time takes a moment)…"}
+              {personStatus === "ready" && "Person cut-out is live — the model finds you and paints everything else. Works without any backdrop."}
+              {personStatus === "error" && <span className="note-bad">{personError}</span>}
+            </span>
           </div>
         )}
       </div>

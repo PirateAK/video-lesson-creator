@@ -1,0 +1,53 @@
+/* Person segmentation — on-device MediaPipe ImageSegmenter (selfie model).
+ * The model (249 KB) and WASM runtime ship inside the tool, so person
+ * cut-out works offline on crew machines. No green sheet required.
+ * Runs on GPU when available, CPU fallback otherwise. */
+import { FilesetResolver, ImageSegmenter, type MPMask } from "@mediapipe/tasks-vision";
+
+let segmenterPromise: Promise<ImageSegmenter> | null = null;
+
+export async function getSegmenter(): Promise<ImageSegmenter> {
+  if (!segmenterPromise) {
+    segmenterPromise = (async () => {
+      const fileset = await FilesetResolver.forVisionTasks("/mediapipe/wasm");
+      const make = (delegate: "GPU" | "CPU") =>
+        ImageSegmenter.createFromOptions(fileset, {
+          baseOptions: { modelAssetPath: "/models/selfie_segmenter.tflite", delegate },
+          runningMode: "VIDEO",
+          outputCategoryMask: true,
+          outputConfidenceMasks: false,
+        });
+      try {
+        return await make("GPU");
+      } catch {
+        return await make("CPU"); // some browsers/devices lack usable GPU delegates
+      }
+    })().catch((err) => {
+      segmenterPromise = null; // allow retry on next selection
+      throw err;
+    });
+  }
+  return segmenterPromise;
+}
+
+/** Paint the category mask into an alpha canvas: person = opaque, background =
+ * transparent. The mask may be smaller than the frame — it gets scaled on draw. */
+export function maskToAlphaCanvas(mask: MPMask, canvas: HTMLCanvasElement): void {
+  const w = mask.width;
+  const h = mask.height;
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const data = mask.getAsUint8Array();
+  const img = ctx.createImageData(w, h);
+  for (let i = 0; i < data.length; i++) {
+    const o = i * 4;
+    const person = data[i] > 0 ? 255 : 0;
+    img.data[o] = 255;
+    img.data[o + 1] = 255;
+    img.data[o + 2] = 255;
+    img.data[o + 3] = person;
+  }
+  ctx.putImageData(img, 0, 0);
+}
