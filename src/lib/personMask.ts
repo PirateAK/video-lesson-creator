@@ -40,23 +40,31 @@ export async function getSegmenter(forceCpu = false): Promise<ImageSegmenter> {
 /** Paint the category mask into an alpha canvas: person = opaque, background =
  * transparent. The selfie model's category mask reads 0 = PERSON (foreground),
  * 1+ = background — the opposite of what the docs suggest, verified on camera.
- * The mask may be smaller than the frame — it gets scaled on draw. */
-export function maskToAlphaCanvas(mask: MPMask, canvas: HTMLCanvasElement): void {
+ * When `prevData` is supplied (last frame's mask), edge alpha is blended across
+ * frames — that steadies the wandering cutout edges. Returns this frame's raw
+ * mask data (pass it back as prevData next frame). */
+export function maskToAlphaCanvas(
+  mask: MPMask,
+  canvas: HTMLCanvasElement,
+  prevData?: Uint8Array | null,
+): Uint8Array {
   const w = mask.width;
   const h = mask.height;
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+  if (!ctx) return new Uint8Array(0);
   const data = mask.getAsUint8Array();
   const img = ctx.createImageData(w, h);
   for (let i = 0; i < data.length; i++) {
     const o = i * 4;
-    const person = data[i] === 0 ? 255 : 0;
+    const cur = data[i] === 0 ? 0.65 : 0;
+    const prev = prevData && prevData[i] === 0 ? 0.35 : 0;
     img.data[o] = 255;
     img.data[o + 1] = 255;
     img.data[o + 2] = 255;
-    img.data[o + 3] = person;
+    img.data[o + 3] = Math.round((cur + prev) * 255);
   }
   ctx.putImageData(img, 0, 0);
+  return data.slice();
 }

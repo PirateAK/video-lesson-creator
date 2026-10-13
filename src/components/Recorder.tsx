@@ -75,6 +75,10 @@ export default function Recorder({ slot }: { slot: Slot }) {
   const [personError, setPersonError] = useState<string | null>(null);
   const personErrCount = useRef(0);
   const cpuRetryDone = useRef(false);
+  const prevMaskData = useRef<Uint8Array | null>(null);
+  const [backdropImageName, setBackdropImageName] = useState<string | null>(null);
+  const backdropImageRef = useRef<HTMLImageElement | null>(null);
+  const backdropFileRef = useRef<HTMLInputElement>(null);
   const fxRef = useRef({ brightness, contrast, backdropMode, backdropColor, keyColor, tolerance, pickMode });
   fxRef.current = { brightness, contrast, backdropMode, backdropColor, keyColor, tolerance, pickMode };
 
@@ -146,6 +150,20 @@ export default function Recorder({ slot }: { slot: Slot }) {
 
   // ---- processing canvas: lighting filter + backdrop modes -----------------
   // The canvas is both the preview and the recording source — WYSIWYG.
+  const loadBackdropImage = useCallback((src: string, name: string) => {
+    const img = new Image();
+    img.onload = () => {
+      backdropImageRef.current = img;
+      setBackdropImageName(name);
+    };
+    img.src = src;
+  }, []);
+
+  useEffect(() => {
+    if (backdropMode === "person") loadBackdropImage("/backdrops/classroom.jpg", "Classroom");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [backdropMode]);
+
   useEffect(() => {
     if (!ready) return;
     let raf = 0;
@@ -186,19 +204,32 @@ export default function Recorder({ slot }: { slot: Slot }) {
             ctx.putImageData(img, 0, 0);
           } else if (fx.backdropMode === "person" && personStatus === "ready") {
             // person cut-out: segment the RAW frame, then composite
-            // [backdrop color] + (video masked to the person)
+            // [backdrop image/color] + (video masked to the person)
             const segmenter = segmenterRef.current;
             const person = personCanvasRef.current;
             const maskC = personMaskRef.current;
             if (segmenter && person && maskC) {
               try {
-                segmenter.segmentForVideo(video, performance.now(), (result) => {
-                  if (result.categoryMask) maskToAlphaCanvas(result.categoryMask, maskC);
-                });
-                // backdrop plate
-                ctx.fillStyle = fx.backdropColor;
-                ctx.fillRect(0, 0, w, h);
-                // person layer: video masked by the (slightly blurred) alpha mask
+                const maskData = (last: Uint8Array | null) => {
+                  let out: Uint8Array = new Uint8Array(0);
+                  segmenter.segmentForVideo(video, performance.now(), (result) => {
+                    if (result.categoryMask) out = maskToAlphaCanvas(result.categoryMask, maskC, last);
+                  });
+                  return out;
+                };
+                // backdrop plate: image (cover-fit) or solid color
+                const imgEl = backdropImageRef.current;
+                if (imgEl && imgEl.complete && imgEl.naturalWidth) {
+                  const aspect = Math.max(w / imgEl.naturalWidth, h / imgEl.naturalHeight);
+                  const dw = imgEl.naturalWidth * aspect;
+                  const dh = imgEl.naturalHeight * aspect;
+                  ctx.drawImage(imgEl, (w - dw) / 2, (h - dh) / 2, dw, dh);
+                } else {
+                  ctx.fillStyle = fx.backdropColor;
+                  ctx.fillRect(0, 0, w, h);
+                }
+                // person layer: video masked by the (temporal-smoothed, slightly
+                // blurred) alpha mask
                 const pctx = person.getContext("2d");
                 if (pctx) {
                   pctx.clearRect(0, 0, w, h);
@@ -211,6 +242,7 @@ export default function Recorder({ slot }: { slot: Slot }) {
                   pctx.globalCompositeOperation = "source-over";
                   ctx.drawImage(person, 0, 0);
                 }
+                prevMaskData.current = maskData(prevMaskData.current);
                 if (personError !== null) {
                   personErrCount.current = 0;
                   setPersonError(null);
@@ -610,11 +642,32 @@ export default function Recorder({ slot }: { slot: Slot }) {
               Backdrop color
               <input type="color" value={backdropColor} onChange={(e) => setBackdropColor(e.target.value)} />
             </label>
+            <button className="btn small" onClick={() => loadBackdropImage("/backdrops/classroom.jpg", "Classroom")}>
+              🏫 Classroom
+            </button>
+            <button className="btn small" onClick={() => loadBackdropImage("/backdrops/studio.jpg", "Studio")}>
+              🎥 Studio
+            </button>
+            <button className="btn small ghost" onClick={() => backdropFileRef.current?.click()}>
+              📂 Upload…
+            </button>
+            <input
+              ref={backdropFileRef}
+              type="file"
+              accept="image/*"
+              hidden
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (file) loadBackdropImage(URL.createObjectURL(file), file.name.replace(/\.[^.]+$/, ""));
+              }}
+            />
             <span className="muted small">
-              {personStatus === "loading" && "Loading the person model (first time takes a moment)…"}
-              {personStatus === "ready" && !personError && "Person cut-out is live — the model finds you and paints everything else. Works without any backdrop."}
-              {personStatus === "error" && <span className="note-bad">{personError}</span>}
-              {personStatus === "ready" && personError && <span className="note-bad">{personError}</span>}
+              {backdropImageName ? `Backdrop image: ${backdropImageName}` : "Solid color (pick an image or Classroom/Studio preset)"}
+              {personStatus === "loading" && " · loading person model…"}
+              {personStatus === "ready" && !personError && " · cut-out live"}
+              {personStatus === "error" && <span className="note-bad"> · {personError}</span>}
+              {personStatus === "ready" && personError && <span className="note-bad"> · {personError}</span>}
             </span>
           </div>
         )}
